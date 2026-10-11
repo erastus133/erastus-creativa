@@ -15,7 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::firstOrCreate(
+            ['email' => 'admin@creativa.com'],
+            [
+                'name' => 'Admin Creativa',
+                'password' => bcrypt('admin123'),
+            ]
+        );
 
         User::factory()->create([
             'name' => 'Test User',
