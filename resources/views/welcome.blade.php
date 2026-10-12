@@ -74,7 +74,7 @@
                     <div class="col-xs-12 text-center menu-1 menu-wrap">
                         <ul>
                             <li class="active"><a href="{{ route('guest.home') }}">Home</a></li>
-                            <li><a href="{{ route('menu') }}">Services</a></li>
+                            <li><a href="{{ route('menu') }}">Menu</a></li>
                             <li class="has-dropdown">
                                 <a href="#">Portofolio</a>
                                 <ul class="dropdown">
@@ -83,9 +83,9 @@
                                     <li><a href="#">UI/UX Design</a></li>
                                 </ul>
                             </li>
-                            <li><a href="#">Booking Now</a></li>
-                            <li><a href="#">About</a></li>
-                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">Booking</a></li>
+                            <li><a href="{{ route('guest.about') }}">About</a></li>
+                            <li><a href="#">Layanan</a></li>
                             <li><a href="{{ route('login') }}">LOGIN</a></li>
                         </ul>
                     </div>
@@ -392,7 +392,7 @@
                         <h4>Links</h4>
                         <ul class="fh5co-footer-links">
                             <li><a href="#">Home</a></li>
-                            <li><a href="#">About</a></li>
+                            <li><a href="{{ route('guest.about') }}">About</a></li>
                             <li><a href="#">Services</a></li>
                             <li><a href="#">Portfolio</a></li>
                         </ul>

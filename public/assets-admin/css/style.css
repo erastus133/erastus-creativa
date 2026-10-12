@@ -7,7 +7,7 @@
 }
 /* =======================================================
 *
-* 	Template Style 
+* 	Template Style
 *
 * ======================================================= */
 body {
@@ -177,25 +177,36 @@ h1, h2, h3, h4, h5, h6, figure {
   list-style: none;
   display: inline;
 }
-.fh5co-nav ul li > a {
+.fh5co-nav ul li > a,
+.fh5co-nav ul li > form > button {
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 14px;
 }
-.fh5co-nav ul li a {
+.fh5co-nav ul li a,
+.fh5co-nav ul li > form > button {
   padding: 30px 15px;
   color: rgba(255, 255, 255, 0.7);
   -webkit-transition: 0.5s;
   -o-transition: 0.5s;
   transition: 0.5s;
 }
-.scrolled .fh5co-nav ul li a {
+.fh5co-nav ul li > form > button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+.scrolled .fh5co-nav ul li a,
+.scrolled .fh5co-nav ul li > form > button {
   color: rgba(0, 0, 0, 0.7);
 }
-.fh5co-nav ul li a:hover, .fh5co-nav ul li a:focus, .fh5co-nav ul li a:active {
+.fh5co-nav ul li a:hover, .fh5co-nav ul li a:focus, .fh5co-nav ul li a:active,
+.fh5co-nav ul li > form > button:hover, .fh5co-nav ul li > form > button:focus, .fh5co-nav ul li > form > button:active {
   color: white;
 }
-.scrolled .fh5co-nav ul li a:hover, .scrolled .fh5co-nav ul li a:focus, .scrolled .fh5co-nav ul li a:active {
+.scrolled .fh5co-nav ul li a:hover, .scrolled .fh5co-nav ul li a:focus, .scrolled .fh5co-nav ul li a:active,
+.scrolled .fh5co-nav ul li > form > button:hover, .scrolled .fh5co-nav ul li > form > button:focus, .scrolled .fh5co-nav ul li > form > button:active {
   color: black;
 }
 .fh5co-nav ul li.has-dropdown {

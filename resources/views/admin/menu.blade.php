@@ -71,12 +71,12 @@
             <div class="container">
                 <div class="row">
                     <div class="col-xs-12 text-center logo-wrap">
-                        <div id="fh5co-logo"><a href="{{ route('guest.home') }}">Creativa Studio<span>.</span></a></div>
+                        <div id="fh5co-logo"><a href="{{ route('dashboard') }}">Creativa Studio<span>.</span></a></div>
                     </div>
                     <div class="col-xs-12 text-center menu-1 menu-wrap">
                         <ul>
-                            <li><a href="{{ route('guest.home') }}">Home</a></li>
-                            <li class="active"><a href="{{ route('menu') }}">Services</a></li>
+                            <li><a href="{{ route('dashboard') }}">Home</a></li>
+                            <li class="active"><a href="{{ route('admin.menu') }}">Menu</a></li>
                             <li class="has-dropdown">
                                 <a href="#">Portfolio</a>
                                 <ul class="dropdown">
@@ -85,10 +85,15 @@
                                     <li><a href="#">UI/UX Design</a></li>
                                 </ul>
                             </li>
-                            <li><a href="#">Booking</a></li>
-                            <li><a href="#">About</a></li>
-                            <li><a href="#">Contact</a></li>
-                            <li><a href="{{ route('login') }}">Login</a></li>
+                            <li><a href="{{ route('admin.booking') }}">Booking Now</a></li>
+                            <li><a href="{{ route('admin.about') }}">About</a></li>
+                            <li><a href="{{ route('admin.layanan.index') }}">Layanan</a></li>
+                            <li>
+                                <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                                    @csrf
+                                    <button type="submit" class="fh5co-nav-logout">Logout</button>
+                                </form>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -236,7 +241,7 @@
                         <h2>Have an Idea for Your Project?</h2>
                         <p>Tell us about your design or illustration needs. We are ready to help shape your idea into
                             the right visual solution.</p>
-                        <p><a href="{{ route('guest.home') }}" class="btn btn-primary btn-outline">Start a Collaboration</a></p>
+                        <p><a href="{{ route('admin.layanan.index') }}" class="btn btn-primary btn-outline">Manage Services</a></p>
                     </div>
                 </div>
             </div>
@@ -253,7 +258,7 @@
                     <div class="col-md-2 col-md-push-1 fh5co-widget">
                         <h4>Links</h4>
                         <ul class="fh5co-footer-links">
-                            <li><a href="{{ route('guest.home') }}">Home</a></li>
+                            <li><a href="{{ route('dashboard') }}">Home</a></li>
                             <li><a href="#">Portfolio</a></li>
                             <li><a href="#">Services</a></li>
                             <li><a href="#">About Us</a></li>

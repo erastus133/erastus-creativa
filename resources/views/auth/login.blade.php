@@ -117,7 +117,7 @@
                                 </ul>
                             </li>
                             <li><a href="#">Booking Now</a></li>
-                            <li><a href="#">About</a></li>
+                            <li><a href="{{ route('guest.about') }}">About</a></li>
                             <li><a href="#">Contact</a></li>
                             <li class="active"><a href="{{ route('login') }}">LOGIN</a></li>
                         </ul>

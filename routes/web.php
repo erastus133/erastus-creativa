@@ -1,15 +1,19 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MenuController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LayananController;
+use App\Http\Controllers\MenuController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('guest.home');
 
 Route::get('/menu', [MenuController::class, 'index'])->name('menu');
+Route::get('/about', [AboutController::class, 'guest'])->name('guest.about');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login/process', [AuthController::class, 'processLogin'])->name('login.process');
@@ -18,4 +22,15 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/admin/menu', [MenuController::class, 'adminIndex'])->name('admin.menu');
+    Route::get('/admin/about', [AboutController::class, 'admin'])->name('admin.about');
+    Route::resource('/admin/layanan', LayananController::class)->except(['show'])->names('admin.layanan');
+    Route::get('/admin/booking', [BookingController::class, 'index'])->name('admin.booking');
+    Route::get('/admin/booking/create', [BookingController::class, 'create'])->name('admin.booking.create');
+    Route::post('/admin/booking', [BookingController::class, 'store'])->name('admin.booking.store');
+    Route::get('/admin/booking/{booking}/edit', [BookingController::class, 'edit'])->name('admin.booking.edit');
+    Route::put('/admin/booking/{booking}', [BookingController::class, 'update'])->name('admin.booking.update');
+    Route::delete('/admin/booking/{booking}', [BookingController::class, 'destroy'])->name('admin.booking.destroy');
+    Route::put('/admin/booking/{id}/status', [BookingController::class, 'updateStatus'])->name('admin.booking.updateStatus');
+    Route::post('/booking/store', [BookingController::class, 'store'])->name('booking.store');
 });
