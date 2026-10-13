@@ -133,6 +133,10 @@
             border: 1px solid #333;
         }
 
+        .portfolio-admin .portfolio-preview[hidden] {
+            display: none;
+        }
+
         .portfolio-admin .portfolio-thumb {
             width: 72px;
             height: 54px;
