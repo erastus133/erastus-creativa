@@ -1,11 +1,12 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PortofolioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -30,6 +31,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/layanan/{layanan}/edit', [LayananController::class, 'edit'])->name('admin.layanan.edit');
     Route::put('/admin/layanan/{layanan}', [LayananController::class, 'update'])->name('admin.layanan.update');
     Route::delete('/admin/layanan/{layanan}', [LayananController::class, 'destroy'])->name('admin.layanan.destroy');
+    Route::get('/admin/portofolio', [PortofolioController::class, 'index'])->name('admin.portofolio.index');
+    Route::get('/admin/portofolio/create', [PortofolioController::class, 'create'])->name('admin.portofolio.create');
+    Route::post('/admin/portofolio', [PortofolioController::class, 'store'])->name('admin.portofolio.store');
+    Route::get('/admin/portofolio/{portofolio}/edit', [PortofolioController::class, 'edit'])->name('admin.portofolio.edit');
+    Route::put('/admin/portofolio/{portofolio}', [PortofolioController::class, 'update'])->name('admin.portofolio.update');
+    Route::delete('/admin/portofolio/{portofolio}', [PortofolioController::class, 'destroy'])->name('admin.portofolio.destroy');
     Route::get('/admin/booking', [BookingController::class, 'index'])->name('admin.booking');
     Route::get('/admin/booking/create', [BookingController::class, 'create'])->name('admin.booking.create');
     Route::post('/admin/booking', [BookingController::class, 'store'])->name('admin.booking.store');

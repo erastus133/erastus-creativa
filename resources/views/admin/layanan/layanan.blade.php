@@ -265,6 +265,7 @@
                             </li>
                             <li><a href="{{ route('admin.booking') }}">Bookings</a></li>
                             <li><a href="{{ route('admin.about') }}">About</a></li>
+                            <li><a href="{{ route('admin.portofolio.index') }}">Portofolio</a></li>
                             <li class="active"><a href="{{ route('admin.layanan.index') }}">Layanan</a></li>
                             <li>
                                 <form action="{{ route('logout') }}" method="POST" style="display: inline;">
