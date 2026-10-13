@@ -24,7 +24,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admin/menu', [MenuController::class, 'adminIndex'])->name('admin.menu');
     Route::get('/admin/about', [AboutController::class, 'admin'])->name('admin.about');
-    Route::resource('/admin/layanan', LayananController::class)->except(['show'])->names('admin.layanan');
+    Route::get('/admin/layanan', [LayananController::class, 'index'])->name('admin.layanan.index');
+    Route::get('/admin/layanan/create', [LayananController::class, 'create'])->name('admin.layanan.create');
+    Route::post('/admin/layanan', [LayananController::class, 'store'])->name('admin.layanan.store');
+    Route::get('/admin/layanan/{layanan}/edit', [LayananController::class, 'edit'])->name('admin.layanan.edit');
+    Route::put('/admin/layanan/{layanan}', [LayananController::class, 'update'])->name('admin.layanan.update');
+    Route::delete('/admin/layanan/{layanan}', [LayananController::class, 'destroy'])->name('admin.layanan.destroy');
     Route::get('/admin/booking', [BookingController::class, 'index'])->name('admin.booking');
     Route::get('/admin/booking/create', [BookingController::class, 'create'])->name('admin.booking.create');
     Route::post('/admin/booking', [BookingController::class, 'store'])->name('admin.booking.store');

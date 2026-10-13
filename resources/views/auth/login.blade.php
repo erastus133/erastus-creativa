@@ -90,9 +90,10 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">
 </head>
 
-<body>
+<body class="admin-theme">
     <div class="fh5co-loader"></div>
 
     <div id="page">

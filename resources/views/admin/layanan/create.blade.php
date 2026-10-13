@@ -7,7 +7,7 @@
 
 @section('layanan_content')
 	@if ($errors->any())
-		<div class="alert alert-danger">
+		<div class="alert alert-danger" role="alert">
 			<ul>
 				@foreach ($errors->all() as $error)
 					<li>{{ $error }}</li>
@@ -18,13 +18,14 @@
 
 	<div class="row">
 		<div class="col-md-8 col-md-offset-2">
-			<form action="{{ route('admin.layanan.store') }}" method="POST" id="form-wrap">
+			<form action="{{ route('admin.layanan.store') }}" method="POST" id="form-wrap" class="service-form">
 				@csrf
 
 				<div class="row form-group">
 					<div class="col-md-12">
 						<label for="nama_layanan">Service Name</label>
-						<input type="text" name="nama_layanan" id="nama_layanan" class="form-control" value="{{ old('nama_layanan') }}" required maxlength="255">
+						<input type="text" name="nama_layanan" id="nama_layanan" class="form-control" value="{{ old('nama_layanan') }}" required maxlength="255" autocomplete="off" aria-invalid="{{ $errors->has('nama_layanan') ? 'true' : 'false' }}">
+						<span class="service-help">Use the name clients will recognize in the service catalogue.</span>
 					</div>
 				</div>
 				<div class="row form-group">
@@ -36,18 +37,22 @@
 								<option value="{{ $category }}" @selected(old('kategori') === $category)>{{ $category }}</option>
 							@endforeach
 						</select>
+						<span class="service-help">Category helps keep similar creative offerings together.</span>
 					</div>
 				</div>
 				<div class="row form-group">
 					<div class="col-md-12">
 						<label for="deskripsi">Description</label>
-						<textarea name="deskripsi" id="deskripsi" class="form-control" rows="5" required>{{ old('deskripsi') }}</textarea>
+						<textarea name="deskripsi" id="deskripsi" class="form-control" rows="5" required aria-describedby="description-count">{{ old('deskripsi') }}</textarea>
+						<span class="service-field-feedback" id="description-count" aria-live="polite">0 characters</span>
 					</div>
 				</div>
 				<div class="row form-group">
 					<div class="col-md-12">
 						<label for="harga_mulai">Starting Price (Rp, optional)</label>
-						<input type="number" name="harga_mulai" id="harga_mulai" class="form-control" value="{{ old('harga_mulai') }}" min="0" step="1000">
+						<input type="number" name="harga_mulai" id="harga_mulai" class="form-control" value="{{ old('harga_mulai') }}" min="0" step="1000" inputmode="numeric" aria-describedby="price-help price-preview">
+						<span class="service-help" id="price-help">Leave blank when pricing depends on project scope.</span>
+						<span class="price-preview" id="price-preview" aria-live="polite">No starting price set</span>
 					</div>
 				</div>
 				<div class="row form-group">
@@ -58,6 +63,7 @@
 								<option value="{{ $status }}" @selected(old('status', 'Aktif') === $status)>{{ $status }}</option>
 							@endforeach
 						</select>
+						<span class="service-help">Inactive services remain in this catalogue but are not currently offered.</span>
 					</div>
 				</div>
 				<div class="row form-group">
@@ -69,4 +75,33 @@
 			</form>
 		</div>
 	</div>
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			const description = document.getElementById('deskripsi');
+			const descriptionCount = document.getElementById('description-count');
+			const priceInput = document.getElementById('harga_mulai');
+			const pricePreview = document.getElementById('price-preview');
+
+			if (description && descriptionCount) {
+				const updateDescriptionCount = function () {
+					descriptionCount.textContent = description.value.length + ' characters';
+				};
+
+				description.addEventListener('input', updateDescriptionCount);
+				updateDescriptionCount();
+			}
+
+			if (priceInput && pricePreview) {
+				const updatePricePreview = function () {
+					const price = Number(priceInput.value);
+					pricePreview.textContent = priceInput.value === ''
+						? 'No starting price set'
+						: 'Displayed as Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(price);
+				};
+
+				priceInput.addEventListener('input', updatePricePreview);
+				updatePricePreview();
+			}
+		});
+	</script>
 @endsection

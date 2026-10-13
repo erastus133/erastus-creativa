@@ -48,7 +48,6 @@
     <link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap.css') }}">
     <!-- Flexslider  -->
     <link rel="stylesheet" href="{{ asset('assets-admin/css/flexslider.css') }}">
-
     <!-- Theme style  -->
     <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
 

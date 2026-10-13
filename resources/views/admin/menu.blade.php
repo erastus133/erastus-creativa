@@ -51,6 +51,7 @@
 
     <!-- Theme style  -->
     <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">
 
     <!-- Modernizr JS -->
     <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
@@ -61,7 +62,7 @@
 
 </head>
 
-<body>
+<body class="admin-theme">
 
     <div class="fh5co-loader"></div>
 

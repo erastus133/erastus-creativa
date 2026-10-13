@@ -51,6 +51,7 @@
 
     <!-- Theme style  -->
     <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">
 
     <!-- Modernizr JS -->
     <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
@@ -61,7 +62,7 @@
 
 </head>
 
-<body>
+<body class="admin-theme">
 
     <div class="fh5co-loader"></div>
 
@@ -76,7 +77,7 @@
                     <div class="col-xs-12 text-center menu-1 menu-wrap">
                         <ul>
                             <li><a href="{{ route('dashboard') }}">Home</a></li>
-                            <li><a href="{{ route('admin.layanan.index') }}">Menu</a></li>
+                            <li><a href="{{ route('admin.menu') }}">Menu</a></li>
                             <li class="has-dropdown">
                                 <a href="{{ route('admin.menu') }}">Portfolio</a>
                                 <ul class="dropdown">
@@ -87,7 +88,7 @@
                             </li>
                             <li><a href="{{ route('admin.booking') }}">Bookings</a></li>
                             <li class="active"><a href="{{ route('admin.about') }}">About</a></li>
-                            <li><a href="#fh5co-started">Layanan</a></li>
+                            <li><a href="{{ route('admin.layanan.index') }}">Layanan</a></li>
                             <li>
                                 <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                                     @csrf
