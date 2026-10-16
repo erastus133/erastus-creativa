@@ -107,7 +107,7 @@
         </nav>
 
         <header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
-            style="background-image: url({{ asset('assets-admin/images/hero_1.jpg') }});"
+            style="background-image: url({{ asset('assets-admin/images/admin.jpg') }});"
             data-stellar-background-ratio="0.5">
             <div class="overlay"></div>
             <div class="container">

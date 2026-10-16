@@ -13,14 +13,12 @@ use Throwable;
 
 class PortofolioController extends Controller
 {
-    // Aturan validasi dipakai bersama store & update
     private function rules(bool $isUpdate = false): array
     {
         return [
             'judul'     => ['required', 'string', 'max:255'],
             'kategori'  => ['required', Rule::in(Portofolio::KATEGORI)],
             'deskripsi' => ['required', 'string'],
-            // saat edit, gambar boleh kosong (pakai gambar lama)
             'gambar'    => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'klien'     => ['nullable', 'string', 'max:255'],
             'tahun'     => ['nullable', 'integer', 'min:1990', 'max:' . date('Y')],
@@ -33,23 +31,18 @@ class PortofolioController extends Controller
             return view('admin.portofolio.portofolio', [
                 'portofolios' => Portofolio::latest()->get(),
             ]);
-            // PortofolioController::index() -> bagian catch
         } catch (Throwable $e) {
             Log::error('Gagal memuat portofolio: ' . $e->getMessage());
-
-            // UBAH: tidak lagi ->withErrors(...)
             session()->now('error', 'Data portofolio gagal dimuat. Silakan coba lagi.');
-
             return view('admin.portofolio.portofolio', ['portofolios' => collect()]);
         }
     }
 
-    // create & edit hanya me-render form (tidak ada query/IO), jadi tanpa try-catch
     public function create(): View
     {
         return view('admin.portofolio.create', [
             'portofolio'  => new Portofolio,
-            'portofolios' => collect(), // TAMBAH: dibutuhkan blade induk (hanya agar tidak undefined)
+            'portofolios' => collect(),
         ]);
     }
 
@@ -79,7 +72,7 @@ class PortofolioController extends Controller
     {
         return view('admin.portofolio.edit', [
             'portofolio'  => $portofolio,
-            'portofolios' => collect(), // TAMBAH: alasan yang sama
+            'portofolios' => collect(),
         ]);
     }
 
@@ -97,14 +90,14 @@ class PortofolioController extends Controller
             $portofolio->update($validated);
 
             if ($newPath) {
-                Storage::disk('public')->delete($oldPath); // hapus gambar lama setelah DB sukses
+                Storage::disk('public')->delete($oldPath);
             }
 
             return redirect()->route('admin.portofolio.index')
                 ->with('success', 'Portofolio berhasil diperbarui.');
         } catch (Throwable $e) {
             if ($newPath) {
-                Storage::disk('public')->delete($newPath); // rollback file baru
+                Storage::disk('public')->delete($newPath);
             }
             Log::error('Gagal memperbarui portofolio: ' . $e->getMessage());
 

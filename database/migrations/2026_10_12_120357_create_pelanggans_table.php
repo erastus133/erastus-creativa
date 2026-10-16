@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('nama');
             $table->string('email');
-            $table->string('paket_desain'); // Menyimpan pilihan: Branding / UI/UX / Illustration
-            $table->text('catatan_proyek'); // Detail singkat keinginan klien
-            $table->string('status')->default('Pending'); // Otomatis berstatus Pending sesuai alur konsep Anda
+            $table->string('paket_desain');
+            $table->text('catatan_proyek');
+            $table->string('status')->default('Pending');
             $table->timestamps();
         });
     }
