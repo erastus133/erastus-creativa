@@ -78,7 +78,7 @@
                             <li><a href="{{ route('guest.home') }}">Home</a></li>
                             <li class="active"><a href="{{ route('menu') }}">Menu</a></li>
                             <li class="has-dropdown">
-                                <a href="#">Portfolio</a>
+                                <a href="#">Portofolio</a>
                                 <ul class="dropdown">
                                     <li><a href="#">Branding</a></li>
                                     <li><a href="#">Illustration</a></li>

@@ -256,14 +256,14 @@
                             <li><a href="{{ route('dashboard') }}">Home</a></li>
                             <li><a href="{{ route('admin.menu') }}">Menu</a></li>
                             <li class="has-dropdown">
-                                <a href="{{ route('admin.menu') }}">Portfolio</a>
+                                <a href="{{ route('admin.portofolio.index') }}">Portofolio</a>
                                 <ul class="dropdown">
                                     <li><a href="{{ route('admin.menu') }}">Branding</a></li>
                                     <li><a href="{{ route('admin.menu') }}">Illustration</a></li>
                                     <li><a href="{{ route('admin.menu') }}">UI/UX Design</a></li>
                                 </ul>
                             </li>
-                            <li><a href="{{ route('admin.booking') }}">Bookings</a></li>
+                            <li><a href="{{ route('admin.booking') }}">Booking Now</a></li>
                             <li><a href="{{ route('admin.about') }}">About</a></li>
                             <li class="active"><a href="{{ route('admin.layanan.index') }}">Layanan</a></li>
                             <li>

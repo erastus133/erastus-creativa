@@ -79,7 +79,7 @@
                             <li><a href="{{ route('dashboard') }}">Home</a></li>
                             <li class="active"><a href="{{ route('admin.menu') }}">Menu</a></li>
                             <li class="has-dropdown">
-                                <a href="#">Portfolio</a>
+                                <a href="{{ route('admin.portofolio.index') }}">Portofolio</a>
                                 <ul class="dropdown">
                                     <li><a href="#">Branding</a></li>
                                     <li><a href="#">Illustration</a></li>
@@ -233,7 +233,7 @@
         </div>
 
 
-        <div id="fh5co-started" class="fh5co-section animate-box" style="background-image: url('{{ asset('assets-admin/images/hero_1.jpg') }}');"
+        <div id="fh5co-started" class="fh5co-section animate-box" style="background-image: url('{{ asset('assets-admin/images/admin.jpg') }}');"
             data-stellar-background-ratio="0.5">
             <div class="overlay"></div>
             <div class="container">
@@ -260,7 +260,7 @@
                         <h4>Links</h4>
                         <ul class="fh5co-footer-links">
                             <li><a href="{{ route('dashboard') }}">Home</a></li>
-                            <li><a href="#">Portfolio</a></li>
+                            <li><a href="#">Portofolio</a></li>
                             <li><a href="#">Services</a></li>
                             <li><a href="#">About Us</a></li>
                         </ul>

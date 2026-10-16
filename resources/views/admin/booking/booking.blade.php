@@ -82,7 +82,7 @@
                             <li><a href="{{ route('dashboard') }}">Home</a></li>
                             <li><a href="{{ route('admin.menu') }}">Menu</a></li>
                             <li class="has-dropdown">
-                                <a href="{{ route('admin.menu') }}">Portfolio</a>
+                                <a href="{{ route('admin.portofolio.index') }}">Portofolio</a>
                                 <ul class="dropdown">
                                     <li><a href="{{ route('admin.menu') }}">Branding</a></li>
                                     <li><a href="{{ route('admin.menu') }}">Illustration</a></li>
