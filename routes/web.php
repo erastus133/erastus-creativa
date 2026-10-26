@@ -16,8 +16,9 @@ Route::get('/', function () {
 Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 Route::get('/about', [AboutController::class, 'guest'])->name('guest.about');
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login/process', [AuthController::class, 'processLogin'])->name('login.process');
+Route::get('/auth', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/auth', [AuthController::class, 'processLogin'])->name('login.process');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {

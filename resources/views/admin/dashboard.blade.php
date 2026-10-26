@@ -6,7 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Creativa Studio &mdash; Creative Portfolio &amp; Services</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Creativa Studio portfolio and services in graphic design, branding, UI/UX, and illustration." />
+    <meta name="description"
+        content="Creativa Studio portfolio and services in graphic design, branding, UI/UX, and illustration." />
     <meta name="keywords" content="Creativa Studio, graphic design, branding, UI/UX, illustration" />
     <meta name="author" content="Creativa Studio" />
 
@@ -40,23 +41,23 @@
     <link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
 
     <!-- Animate.css -->
-    <link rel="stylesheet" href="{{asset('assets-admin/css/animate.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/animate.css') }}">
     <!-- Icomoon Icon Fonts-->
-    <link rel="stylesheet" href="{{asset('assets-admin/css/icomoon.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/icomoon.css') }}">
     <!-- Bootstrap  -->
-    <link rel="stylesheet" href="{{asset('assets-admin/css/bootstrap.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap.css') }}">
     <!-- Flexslider  -->
-    <link rel="stylesheet" href="{{asset('assets-admin/css/flexslider.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/flexslider.css') }}">
 
     <!-- Theme style  -->
-    <link rel="stylesheet" href="{{asset('assets-admin/css/style.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">
 
     <!-- Modernizr JS -->
-    <script src="{{asset('assets-admin/js/modernizr-2.6.2.min.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
     <!-- FOR IE9 below -->
     <!--[if lt IE 9]>
- <script src="{{asset('assets-admin/js/respond.min.js')}}"></script>
+ <script src="{{ asset('assets-admin/js/respond.min.js') }}"></script>
  <![endif]-->
 
 </head>
@@ -100,7 +101,8 @@
         </nav>
 
         <header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
-            style="background-image: url('{{ asset('assets-admin/images/admin.jpg') }}');" data-stellar-background-ratio="0.5">
+            style="background-image: url('{{ asset('assets-admin/images/admin.jpg') }}');"
+            data-stellar-background-ratio="0.5">
             <div class="overlay"></div>
             <div class="container">
                 <div class="row">
@@ -120,7 +122,9 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
-                        <img src="{{ asset('assets-admin/images/hero_1.jpg') }}" alt="Creativa Studio graphic design and illustration studio">
+                        <img src="{{ asset('assets-admin/images/logo.png') }}"
+                            alt="Creativa Studio graphic design and illustration studio"
+                            style="max-width: 736px; height: 414px;">
                     </div>
                     <div class="col-md-5 col-md-push-1 animate-box">
                         <div class="section-heading">
@@ -152,7 +156,7 @@
 
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
                         <div class="fh5co-item">
-                            <img src="{{asset('assets-admin/images/gallery_9.jpeg')}}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/brand.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Visual Identity</h3>
                             <span class="fh5co-price">Branding</span>
@@ -162,7 +166,7 @@
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
                         <div class="fh5co-item margin_top">
-                            <img src="{{asset('assets-admin/images/gallery_8.jpeg')}}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/digital.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Digital Illustration</h3>
                             <span class="fh5co-price">Illustration</span>
@@ -173,7 +177,7 @@
                     <div class="clearfix visible-sm-block visible-xs-block"></div>
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
                         <div class="fh5co-item">
-                            <img src="{{asset('assets-admin/images/gallery_7.jpeg')}}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/uiux.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>UI/UX Design</h3>
                             <span class="fh5co-price">UI/UX</span>
@@ -183,7 +187,7 @@
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
                         <div class="fh5co-item margin_top">
-                            <img src="{{asset('assets-admin/images/gallery_6.jpeg')}}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/graphic.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Graphic Design</h3>
                             <span class="fh5co-price">Graphic Design</span>
@@ -209,7 +213,7 @@
                     </div>
 
                     <div class="col-md-5 animate-box img-to-responsive animate-box" data-animate-effect="fadeInLeft">
-                        <img src="{{asset('assets-admin/images/person_1.jpg')}}" alt="">
+                        <img src="{{ asset('assets-admin/images/frank.jpg') }}" alt="">
                     </div>
                     <div class="col-md-7 animate-box" data-animate-effect="fadeInRight">
                         <blockquote>
@@ -249,7 +253,8 @@
                                                                 brand stand out and stay memorable.
                                                             </p>
                                                             <p><a href="#"
-                                                                    class="btn btn-primary btn-outline">Explore Services</a>
+                                                                    class="btn btn-primary btn-outline">Explore
+                                                                    Services</a>
                                                             </p>
                                                         </div>
                                                     </div>
@@ -267,9 +272,11 @@
                                                         <div class="desc">
                                                             <h2><em>UI/UX</em> Design</h2>
                                                             <p>We shape digital experiences with clear information
-                                                                structures, intuitive flows, and easy-to-use interfaces.</p>
+                                                                structures, intuitive flows, and easy-to-use interfaces.
+                                                            </p>
                                                             <p><a href="#"
-                                                                    class="btn btn-primary btn-outline">Explore Services</a>
+                                                                    class="btn btn-primary btn-outline">Explore
+                                                                    Services</a>
                                                             </p>
                                                         </div>
                                                     </div>
@@ -289,7 +296,8 @@
                                                             <p>Original illustrations help tell a brand's story and
                                                                 communicate its message more expressively.</p>
                                                             <p><a href="#"
-                                                                    class="btn btn-primary btn-outline">Explore Services</a>
+                                                                    class="btn btn-primary btn-outline">Explore
+                                                                    Services</a>
                                                             </p>
                                                         </div>
                                                     </div>
@@ -370,7 +378,8 @@
             </div>
         </div>
 
-        <div id="fh5co-started" class="fh5co-section animate-box" style="background-image: url('{{ asset('assets-admin/images/hero_1.jpg') }}');"
+        <div id="fh5co-started" class="fh5co-section animate-box"
+            style="background-image: url('{{ asset('assets-admin/images/hero_1.jpg') }}');"
             data-stellar-background-ratio="0.5">
             <div class="overlay"></div>
             <div class="container">
@@ -428,7 +437,8 @@
                 <div class="row copyright">
                     <div class="col-md-12 text-center">
                         <p>
-                            <small class="block">&copy; {{ date('Y') }} Creativa Studio. All Rights Reserved.</small>
+                            <small class="block">&copy; {{ date('Y') }} Creativa Studio. All Rights
+                                Reserved.</small>
                         </p>
                         <p>
                         <ul class="fh5co-social-icons">
@@ -449,20 +459,21 @@
         <a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
     </div>
 
+    {{-- js  --}}
     <!-- jQuery -->
-    <script src="{{asset('assets-admin/js/jquery.min.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/jquery.min.js') }}"></script>
     <!-- jQuery Easing -->
-    <script src="{{asset('assets-admin/js/jquery.easing.1.3.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/jquery.easing.1.3.js') }}"></script>
     <!-- Bootstrap -->
-    <script src="{{asset('assets-admin/js/bootstrap.min.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/bootstrap.min.js') }}"></script>
     <!-- Waypoints -->
-    <script src="{{asset('assets-admin/js/jquery.waypoints.min.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/jquery.waypoints.min.js') }}"></script>
     <!-- Waypoints -->
-    <script src="{{asset('assets-admin/js/jquery.stellar.min.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/jquery.stellar.min.js') }}"></script>
     <!-- Flexslider -->
-    <script src="{{asset('assets-admin/js/jquery.flexslider-min.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/jquery.flexslider-min.js') }}"></script>
     <!-- Main -->
-    <script src="{{asset('assets-admin/js/main.js')}}"></script>
+    <script src="{{ asset('assets-admin/js/main.js') }}"></script>
 
 </body>
 

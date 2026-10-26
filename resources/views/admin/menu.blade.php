@@ -135,7 +135,7 @@
 
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
                         <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_1.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/branding.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Branding &amp; Identity</h3>
                             <span class="fh5co-price">Branding</span>
@@ -143,7 +143,7 @@
                                 memorable.</p>
                         </div>
                         <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_2.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/social.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Social Media Design</h3>
                             <span class="fh5co-price">Digital</span>
@@ -152,7 +152,7 @@
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
                         <div class="fh5co-item margin_top animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_3.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/Instagram.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Digital Illustration</h3>
                             <span class="fh5co-price">Illustration</span>
@@ -160,7 +160,7 @@
                                 project.</p>
                         </div>
                         <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_4.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/ui.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>UI/UX Design</h3>
                             <span class="fh5co-price">UI/UX</span>
@@ -170,14 +170,14 @@
                     <div class="clearfix visible-sm-block visible-xs-block"></div>
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
                         <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_5.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/poster.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Graphic Design</h3>
                             <span class="fh5co-price">Graphic Design</span>
                             <p>Visual assets that consistently support your brand's communication and promotion.</p>
                         </div>
                         <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_6.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/pack.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Packaging Design</h3>
                             <span class="fh5co-price">Packaging</span>
@@ -186,7 +186,7 @@
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
                         <div class="fh5co-item margin_top animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_7.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/illus.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Editorial Illustration</h3>
                             <span class="fh5co-price">Illustration</span>
@@ -194,7 +194,7 @@
                                 materials.</p>
                         </div>
                         <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/gallery_8.jpeg') }}" class="img-responsive"
+                            <img src="{{ asset('assets-admin/images/promo.jpg') }}" class="img-responsive"
                                 alt="Creativa Studio portfolio example">
                             <h3>Promotional Design</h3>
                             <span class="fh5co-price">Promotion</span>
@@ -219,7 +219,7 @@
                     </div>
 
                     <div class="col-md-5 animate-box img-to-responsive">
-                        <img src="{{ asset('assets-admin/images/person_1.jpg') }}" alt="">
+                        <img src="{{ asset('assets-admin/images/frank.jpg') }}" alt="">
                     </div>
                     <div class="col-md-7 animate-box">
                         <blockquote>
