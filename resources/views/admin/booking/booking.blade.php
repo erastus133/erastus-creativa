@@ -1,112 +1,13 @@
-<!DOCTYPE HTML>
-<html>
+@extends('layouts.admin.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Bookings &mdash; Creativa Studio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Manage client bookings and creative projects at Creativa Studio." />
-    <meta name="keywords"
-        content="free website templates, free html5, free template, free bootstrap, free website template, html5, css3, mobile first, responsive" />
-    <meta name="author" content="Creativa Studio" />
+@section('title', 'Bookings — Creativa Studio')
 
-    <!--
- //////////////////////////////////////////////////////
+@section('page_styles')
+<link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap-datetimepicker.min.css') }}">
+@endsection
 
- FREE HTML5 TEMPLATE
- DESIGNED & DEVELOPED by FreeHTML5.co
-
- Website: 		http://freehtml5.co/
- Email: 			info@freehtml5.co
- Twitter: 		http://twitter.com/fh5co
- Facebook: 		https://www.facebook.com/fh5co
-
- //////////////////////////////////////////////////////
- -->
-
-    <!-- Facebook and Twitter integration -->
-    <meta property="og:title" content="" />
-    <meta property="og:image" content="" />
-    <meta property="og:url" content="" />
-    <meta property="og:site_name" content="" />
-    <meta property="og:description" content="" />
-    <meta name="twitter:title" content="" />
-    <meta name="twitter:image" content="" />
-    <meta name="twitter:url" content="" />
-    <meta name="twitter:card" content="" />
-
-    <link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,600i,700"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
-
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/animate.css') }}">
-    <!-- Icomoon Icon Fonts-->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/icomoon.css') }}">
-    <!-- Bootstrap  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap.css') }}">
-
-    <!-- Flexslider  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/flexslider.css') }}">
-    <!-- Date Time -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap-datetimepicker.min.css') }}">
-
-    <!-- Theme style  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">
-
-    <!-- Modernizr JS -->
-    <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
-    <!-- FOR IE9 below -->
-    <!--[if lt IE 9]>
- <script src="{{ asset('assets-admin/js/respond.min.js') }}"></script>
- <![endif]-->
-
-</head>
-
-<body class="admin-theme">
-
-    <div class="fh5co-loader"></div>
-
-    <div id="page">
-        <nav class="fh5co-nav" role="navigation">
-            <!-- <div class="top-menu"> -->
-            <div class="container">
-                <div class="row">
-                    <div class="col-xs-12 text-center logo-wrap">
-                        <div id="fh5co-logo"><a href="{{ route('dashboard') }}">Creativa Studio<span>.</span></a></div>
-                    </div>
-                    <div class="col-xs-12 text-center menu-1 menu-wrap">
-                        <ul>
-                            <li><a href="{{ route('dashboard') }}">Home</a></li>
-                            <li><a href="{{ route('admin.menu') }}">Menu</a></li>
-                            <li class="has-dropdown">
-                                <a href="{{ route('admin.portofolio.index') }}">Portofolio</a>
-                                <ul class="dropdown">
-                                    <li><a href="{{ route('admin.menu') }}">Branding</a></li>
-                                    <li><a href="{{ route('admin.menu') }}">Illustration</a></li>
-                                    <li><a href="{{ route('admin.menu') }}">UI/UX Design</a></li>
-                                </ul>
-                            </li>
-                            <li class="active"><a href="{{ route('admin.booking') }}">Booking Now</a></li>
-                            <li><a href="{{ route('admin.about') }}">About</a></li>
-                            <li><a href="{{ route('admin.layanan.index') }}#fh5co-started">Layanan</a></li>
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-                                    @csrf
-                                    <button type="submit" class="fh5co-nav-logout">Logout</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-            <!-- </div> -->
-        </nav>
-
-        <header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
+@section('content')
+<header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
             style="background-image: url({{ asset('assets-admin/images/admin.jpg') }});"
             data-stellar-background-ratio="0.5">
             <div class="overlay"></div>
@@ -132,7 +33,7 @@
                         <h2>@yield('booking_section_title', 'Incoming Bookings')</h2>
                         <div class="row">
                             <div class="col-md-6">
-                                <p>@yield('booking_section_description', 'Manage client details, selected design packages, project notes, and booking status.')</p>
+                                <p>@yield('booking_section_description', 'Manage client details, selected services, project notes, and booking status.')</p>
                             </div>
                         </div>
                     </div>
@@ -144,6 +45,17 @@
 
                         @section('booking_content')
                             <p><a href="{{ route('admin.booking.create') }}" class="btn btn-primary btn-outline">Add Client Booking</a></p>
+                            <form action="{{ route('admin.booking') }}" method="GET" class="form-inline" style="margin-bottom: 20px;">
+                                <div class="form-group">
+                                    <label for="booking-search" class="sr-only">Search bookings</label>
+                                    <input type="search" name="search" id="booking-search" class="form-control"
+                                        value="{{ request('search') }}" placeholder="Search name, email, or service">
+                                </div>
+                                <button type="submit" class="btn btn-default">Search</button>
+                                @if (request()->filled('search'))
+                                    <a href="{{ route('admin.booking') }}" class="btn btn-link">Clear</a>
+                                @endif
+                            </form>
                             <div class="table-responsive" style="background: #1a1a1a; padding: 25px; border-radius: 8px; border: 1px solid #333;">
                                 <table class="table" style="color: #ddd; margin-bottom: 0;">
                                     <thead>
@@ -151,7 +63,7 @@
                                             <th style="padding: 12px;">No.</th>
                                             <th style="padding: 12px;">Client Name</th>
                                             <th style="padding: 12px;">Email</th>
-                                            <th style="padding: 12px;">Design Package</th>
+                                            <th style="padding: 12px;">Selected Service</th>
                                             <th style="padding: 12px;">Project Notes</th>
                                             <th style="padding: 12px;">Status</th>
                                             <th style="padding: 12px;">Actions</th>
@@ -163,12 +75,12 @@
                                                 <td style="padding: 12px;">{{ $key + 1 }}</td>
                                                 <td style="padding: 12px; color: #ff6b6b;"><strong>{{ $item->nama }}</strong></td>
                                                 <td style="padding: 12px;">{{ $item->email }}</td>
-                                                <td style="padding: 12px;">{{ $item->paket_desain }}</td>
+                                                <td style="padding: 12px;">{{ $item->nama_layanan ?? $item->paket_desain }}</td>
                                                 <td style="padding: 12px; max-width: 300px; word-wrap: break-word;">{{ $item->catatan_proyek }}</td>
                                                 <td style="padding: 12px;">{{ $item->status }}</td>
                                                 <td style="padding: 12px; white-space: nowrap;">
-                                                    <a href="{{ route('admin.booking.edit', $item) }}" class="btn btn-primary btn-sm">Edit</a>
-                                                    <form action="{{ route('admin.booking.destroy', $item) }}" method="POST" style="display: inline;" onsubmit="return confirm('Delete this booking?')">
+                                                    <a href="{{ route('admin.booking.edit', $item->id) }}" class="btn btn-primary btn-sm">Edit</a>
+                                                    <form action="{{ route('admin.booking.destroy', $item->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Delete this booking?')">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn btn-danger btn-sm">Delete</button>
@@ -295,33 +207,9 @@
 
             </div>
         </footer>
-    </div>
+@endsection
 
-    <div class="gototop js-top">
-        <a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
-    </div>
-
-    <!-- jQuery -->
-    <script src="{{ asset('assets-admin/js/jquery.min.js') }}"></script>
-    <!-- jQuery Easing -->
-    <script src="{{ asset('assets-admin/js/jquery.easing.1.3.js') }}"></script>
-    <!-- Bootstrap -->
-    <script src="{{ asset('assets-admin/js/bootstrap.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.waypoints.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.stellar.min.js') }}"></script>
-    <!-- Flexslider -->
-    <script src="{{ asset('assets-admin/js/jquery.flexslider-min.js') }}"></script>
-
-    <!-- Date Time -->
-    <script src="{{ asset('assets-admin/js/moment.min.js') }}"></script>
-    <script src="{{ asset('assets-admin/js/bootstrap-datetimepicker.js') }}"></script>
-
-
-    <!-- Main -->
-    <script src="{{ asset('assets-admin/js/main.js') }}"></script>
-
-</body>
-
-</html>
+@section('page_scripts')
+<script src="{{ asset('assets-admin/js/moment.min.js') }}"></script>
+<script src="{{ asset('assets-admin/js/bootstrap-datetimepicker.js') }}"></script>
+@endsection

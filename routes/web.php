@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LayananController;
@@ -16,12 +16,26 @@ Route::get('/', function () {
 Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 Route::get('/about', [AboutController::class, 'guest'])->name('guest.about');
 
+// Autentikasi
 Route::get('/auth', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/auth', [AuthController::class, 'processLogin'])->name('login.process');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'store'])->name('register.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Lupa password
+Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
+Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.store');
+
+// Butuh login (semua role)
 Route::middleware('auth')->group(function () {
+    Route::post('/booking/store', [BookingController::class, 'store'])->name('booking.store');
+});
+
+// Khusus Admin
+Route::middleware(['auth', 'role:Admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admin/menu', [MenuController::class, 'adminIndex'])->name('admin.menu');
     Route::get('/admin/about', [AboutController::class, 'admin'])->name('admin.about');
@@ -42,7 +56,6 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/booking/{booking}', [BookingController::class, 'update'])->name('admin.booking.update');
     Route::delete('/admin/booking/{booking}', [BookingController::class, 'destroy'])->name('admin.booking.destroy');
     Route::put('/admin/booking/{id}/status', [BookingController::class, 'updateStatus'])->name('admin.booking.updateStatus');
-    Route::post('/booking/store', [BookingController::class, 'store'])->name('booking.store');
 
     //portofolio
     Route::get('/admin/portofolio', [PortofolioController::class, 'index'])->name('admin.portofolio.index');

@@ -12,4 +12,5 @@
 
  <!-- Theme style  -->
  <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
+ @yield('page_styles')
  <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">

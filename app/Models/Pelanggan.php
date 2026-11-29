@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pelanggan extends Model
 {
@@ -12,7 +13,13 @@ class Pelanggan extends Model
         'nama',
         'email',
         'paket_desain',
+        'layanan_id',
         'catatan_proyek',
-        'status'
+        'status',
     ];
+
+    public function layanan(): BelongsTo
+    {
+        return $this->belongsTo(layanan::class, 'layanan_id');
+    }
 }

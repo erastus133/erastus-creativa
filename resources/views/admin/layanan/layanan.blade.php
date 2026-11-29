@@ -1,61 +1,9 @@
-<!DOCTYPE HTML>
-<html>
+@extends('layouts.admin.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Manage Services &mdash; Creativa Studio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Manage Creativa Studio design and illustration services." />
-    <meta name="keywords"
-        content="free website templates, free html5, free template, free bootstrap, free website template, html5, css3, mobile first, responsive" />
-    <meta name="author" content="Creativa Studio" />
+@section('title', 'Manage Services — Creativa Studio')
 
-    <!--
- //////////////////////////////////////////////////////
-
- FREE HTML5 TEMPLATE
- DESIGNED & DEVELOPED by FreeHTML5.co
-
- Website: 		http://freehtml5.co/
- Email: 			info@freehtml5.co
- Twitter: 		http://twitter.com/fh5co
- Facebook: 		https://www.facebook.com/fh5co
-
- //////////////////////////////////////////////////////
- -->
-
-    <!-- Facebook and Twitter integration -->
-    <meta property="og:title" content="" />
-    <meta property="og:image" content="" />
-    <meta property="og:url" content="" />
-    <meta property="og:site_name" content="" />
-    <meta property="og:description" content="" />
-    <meta name="twitter:title" content="" />
-    <meta name="twitter:image" content="" />
-    <meta name="twitter:url" content="" />
-    <meta name="twitter:card" content="" />
-
-    <link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,600i,700"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
-
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/animate.css') }}">
-    <!-- Icomoon Icon Fonts-->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/icomoon.css') }}">
-    <!-- Bootstrap  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap.css') }}">
-
-    <!-- Flexslider  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/flexslider.css') }}">
-
-    <!-- Theme style  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
-
-    <!-- Modernizr JS -->
-    <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
-    <style>
+@section('page_styles')
+<style>
         .service-admin .fh5co-heading h2 {
             color: #fff;
         }
@@ -231,56 +179,10 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">
-    <!-- FOR IE9 below -->
-    <!--[if lt IE 9]>
- <script src="{{ asset('assets-admin/js/respond.min.js') }}"></script>
- <![endif]-->
+@endsection
 
-</head>
-
-<body class="admin-theme">
-
-    <div class="fh5co-loader"></div>
-
-    <div id="page">
-        <nav class="fh5co-nav" role="navigation">
-            <!-- <div class="top-menu"> -->
-            <div class="container">
-                <div class="row">
-                    <div class="col-xs-12 text-center logo-wrap">
-                        <div id="fh5co-logo"><a href="{{ route('dashboard') }}">Creativa Studio<span>.</span></a></div>
-                    </div>
-                    <div class="col-xs-12 text-center menu-1 menu-wrap">
-                        <ul>
-                            <li><a href="{{ route('dashboard') }}">Home</a></li>
-                            <li><a href="{{ route('admin.menu') }}">Menu</a></li>
-                            <li class="has-dropdown">
-                                <a href="{{ route('admin.portofolio.index') }}">Portofolio</a>
-                                <ul class="dropdown">
-                                    <li><a href="{{ route('admin.menu') }}">Branding</a></li>
-                                    <li><a href="{{ route('admin.menu') }}">Illustration</a></li>
-                                    <li><a href="{{ route('admin.menu') }}">UI/UX Design</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="{{ route('admin.booking') }}">Booking Now</a></li>
-                            <li><a href="{{ route('admin.about') }}">About</a></li>
-                            <li class="active"><a href="{{ route('admin.layanan.index') }}">Layanan</a></li>
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-                                    @csrf
-                                    <button type="submit" class="fh5co-nav-logout">Logout</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-            <!-- </div> -->
-        </nav>
-
-        <header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
+@section('content')
+<header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
             style="background-image: url('{{ asset('assets-admin/images/admin.jpg') }}');" data-stellar-background-ratio="0.5">
             <div class="overlay"></div>
             <div class="container">
@@ -456,27 +358,10 @@
 
             </div>
         </footer>
-    </div>
+@endsection
 
-    <div class="gototop js-top">
-        <a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
-    </div>
-
-    <!-- jQuery -->
-    <script src="{{ asset('assets-admin/js/jquery.min.js') }}"></script>
-    <!-- jQuery Easing -->
-    <script src="{{ asset('assets-admin/js/jquery.easing.1.3.js') }}"></script>
-    <!-- Bootstrap -->
-    <script src="{{ asset('assets-admin/js/bootstrap.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.waypoints.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.stellar.min.js') }}"></script>
-    <!-- Flexslider -->
-    <script src="{{ asset('assets-admin/js/jquery.flexslider-min.js') }}"></script>
-    <!-- Main -->
-    <script src="{{ asset('assets-admin/js/main.js') }}"></script>
-    <script>
+@section('page_scripts')
+<script>
         document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('service-search');
             const categoryFilter = document.getElementById('service-category-filter');
@@ -523,7 +408,4 @@
             });
         });
     </script>
-
-</body>
-
-</html>
+@endsection

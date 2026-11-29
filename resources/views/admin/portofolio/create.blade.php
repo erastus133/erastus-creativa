@@ -24,6 +24,17 @@
                     </select>
                 </div>
                 <div class="form-group">
+                    <label for="layanan_id">Layanan</label>
+                    <select name="layanan_id" id="layanan_id" class="form-control custom_select" required>
+                        <option value="">Pilih layanan</option>
+                        @foreach ($layanans as $layanan)
+                            <option value="{{ $layanan->id }}" @selected((string) old('layanan_id') === (string) $layanan->id)>
+                                {{ $layanan->nama_layanan }}{{ $layanan->status === 'Aktif' ? '' : ' (Nonaktif)' }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-group">
                     <label for="klien">Nama Klien</label>
                     <input type="text" name="klien" id="klien" class="form-control" value="{{ old('klien') }}"
                         maxlength="255">

@@ -15,7 +15,7 @@ body {
   font-weight: 400;
   font-size: 18px;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.7);
   background: #000 url(../images/broken_noise.png) repeat;
 }
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
@@ -474,7 +474,7 @@ h1, h2, h3, h4, h5, h6, figure {
   }
 }
 .fh5co-section p {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 18px;
   line-height: 1.5;
 }
@@ -626,7 +626,7 @@ h1, h2, h3, h4, h5, h6, figure {
 }
 @media screen and (max-width: 992px) {
   #fh5co-featured-testimony blockquote .author {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.7);
   }
 }
 
@@ -1814,3 +1814,11 @@ textarea {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+/* Visible keyboard focus (a11y) */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid #fb6e14;
+  outline-offset: 3px;
+}

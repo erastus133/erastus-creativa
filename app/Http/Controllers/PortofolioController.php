@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\layanan as Layanan;
 use App\Models\Portofolio;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -16,12 +18,13 @@ class PortofolioController extends Controller
     private function rules(bool $isUpdate = false): array
     {
         return [
-            'judul'     => ['required', 'string', 'max:255'],
-            'kategori'  => ['required', Rule::in(Portofolio::KATEGORI)],
+            'judul' => ['required', 'string', 'max:255'],
+            'kategori' => ['required', Rule::in(Portofolio::KATEGORI)],
             'deskripsi' => ['required', 'string'],
-            'gambar'    => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'klien'     => ['nullable', 'string', 'max:255'],
-            'tahun'     => ['nullable', 'integer', 'min:1990', 'max:' . date('Y')],
+            'layanan_id' => ['required', 'exists:layanan,id'],
+            'gambar' => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'klien' => ['nullable', 'string', 'max:255'],
+            'tahun' => ['nullable', 'integer', 'min:1990', 'max:'.date('Y')],
         ];
     }
 
@@ -29,11 +32,12 @@ class PortofolioController extends Controller
     {
         try {
             return view('admin.portofolio.portofolio', [
-                'portofolios' => Portofolio::latest()->get(),
+                'portofolios' => Portofolio::query()->with('layanan')->latest()->get(),
             ]);
         } catch (Throwable $e) {
-            Log::error('Gagal memuat portofolio: ' . $e->getMessage());
+            Log::error('Gagal memuat portofolio: '.$e->getMessage());
             session()->now('error', 'Data portofolio gagal dimuat. Silakan coba lagi.');
+
             return view('admin.portofolio.portofolio', ['portofolios' => collect()]);
         }
     }
@@ -41,8 +45,9 @@ class PortofolioController extends Controller
     public function create(): View
     {
         return view('admin.portofolio.create', [
-            'portofolio'  => new Portofolio,
+            'portofolio' => new Portofolio,
             'portofolios' => collect(),
+            'layanans' => $this->layanans(),
         ]);
     }
 
@@ -62,7 +67,7 @@ class PortofolioController extends Controller
             if ($path) {
                 Storage::disk('public')->delete($path); // rollback file
             }
-            Log::error('Gagal menyimpan portofolio: ' . $e->getMessage());
+            Log::error('Gagal menyimpan portofolio: '.$e->getMessage());
 
             return back()->withInput()->with('error', 'Portofolio gagal disimpan. Silakan coba lagi.');
         }
@@ -71,9 +76,17 @@ class PortofolioController extends Controller
     public function edit(Portofolio $portofolio): View
     {
         return view('admin.portofolio.edit', [
-            'portofolio'  => $portofolio,
+            'portofolio' => $portofolio,
             'portofolios' => collect(),
+            'layanans' => $this->layanans(),
         ]);
+    }
+
+    private function layanans(): Collection
+    {
+        return Layanan::query()
+            ->orderBy('nama_layanan')
+            ->get(['id', 'nama_layanan', 'status']);
     }
 
     public function update(Request $request, Portofolio $portofolio): RedirectResponse
@@ -99,7 +112,7 @@ class PortofolioController extends Controller
             if ($newPath) {
                 Storage::disk('public')->delete($newPath);
             }
-            Log::error('Gagal memperbarui portofolio: ' . $e->getMessage());
+            Log::error('Gagal memperbarui portofolio: '.$e->getMessage());
 
             return back()->withInput()->with('error', 'Portofolio gagal diperbarui. Silakan coba lagi.');
         }
@@ -116,7 +129,7 @@ class PortofolioController extends Controller
             return redirect()->route('admin.portofolio.index')
                 ->with('success', 'Portofolio berhasil dihapus.');
         } catch (Throwable $e) {
-            Log::error('Gagal menghapus portofolio: ' . $e->getMessage());
+            Log::error('Gagal menghapus portofolio: '.$e->getMessage());
 
             return back()->with('error', 'Portofolio gagal dihapus. Silakan coba lagi.');
         }

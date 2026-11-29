@@ -1,106 +1,9 @@
-<!DOCTYPE HTML>
-<html>
+@extends('layouts.admin.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Creativa Studio &mdash; Creative Portfolio &amp; Services</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description"
-        content="Creativa Studio portfolio and services in graphic design, branding, UI/UX, and illustration." />
-    <meta name="keywords" content="Creativa Studio, graphic design, branding, UI/UX, illustration" />
-    <meta name="author" content="Creativa Studio" />
+@section('title', 'Creativa Studio — Creative Portfolio & Services')
 
-    <!--
- //////////////////////////////////////////////////////
-
- FREE HTML5 TEMPLATE
- DESIGNED & DEVELOPED by FreeHTML5.co
-
- Website: 		http://freehtml5.co/
- Email: 			info@freehtml5.co
- Twitter: 		http://twitter.com/fh5co
- Facebook: 		https://www.facebook.com/fh5co
-
- //////////////////////////////////////////////////////
- -->
-
-    <!-- Facebook and Twitter integration -->
-    <meta property="og:title" content="" />
-    <meta property="og:image" content="" />
-    <meta property="og:url" content="" />
-    <meta property="og:site_name" content="" />
-    <meta property="og:description" content="" />
-    <meta name="twitter:title" content="" />
-    <meta name="twitter:image" content="" />
-    <meta name="twitter:url" content="" />
-    <meta name="twitter:card" content="" />
-
-    <link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,600i,700"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
-
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/animate.css') }}">
-    <!-- Icomoon Icon Fonts-->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/icomoon.css') }}">
-    <!-- Bootstrap  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap.css') }}">
-    <!-- Flexslider  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/flexslider.css') }}">
-
-    <!-- Theme style  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/admin-monochrome.css') }}">
-
-    <!-- Modernizr JS -->
-    <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
-    <!-- FOR IE9 below -->
-    <!--[if lt IE 9]>
- <script src="{{ asset('assets-admin/js/respond.min.js') }}"></script>
- <![endif]-->
-
-</head>
-
-<body class="admin-theme">
-
-    <div class="fh5co-loader"></div>
-
-    <div id="page">
-        <nav class="fh5co-nav" role="navigation">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xs-12 text-center logo-wrap">
-                        <div id="fh5co-logo"><a href="{{ route('dashboard') }}">Creativa Studio<span>.</span></a></div>
-                    </div>
-                    <div class="col-xs-12 text-center menu-1 menu-wrap">
-                        <ul>
-                            <li class="active"><a href="{{ route('dashboard') }}">Home</a></li>
-                            <li><a href="{{ route('admin.menu') }}">Menu</a></li>
-                            <li class="has-dropdown">
-                                <a href="{{ route('admin.portofolio.index') }}">Portofolio</a>
-                                <ul class="dropdown">
-                                    <li><a href="#">Branding</a></li>
-                                    <li><a href="#">Illustration</a></li>
-                                    <li><a href="#">UI/UX Design</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="{{ route('admin.booking') }}">Booking Now</a></li>
-                            <li><a href="{{ route('admin.about') }}">About</a></li>
-                            <li><a href="{{ route('admin.layanan.index') }}">Layanan</a></li>
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-                                    @csrf
-                                    <button type="submit" class="fh5co-nav-logout">Logout</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        <header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
+@section('content')
+<header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
             style="background-image: url('{{ asset('assets-admin/images/admin.jpg') }}');"
             data-stellar-background-ratio="0.5">
             <div class="overlay"></div>
@@ -121,12 +24,12 @@
         <div id="fh5co-about" class="fh5co-section">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
+                    <div class="col-md-6 img-wrap animate-box" data-animate-effect="fadeInLeft">
                         <img src="{{ asset('assets-admin/images/logo.png') }}"
                             alt="Creativa Studio graphic design and illustration studio"
-                            style="max-width: 736px; height: 414px;">
+                            class="img-responsive">
                     </div>
-                    <div class="col-md-5 col-md-push-1 animate-box">
+                    <div class="col-md-6 animate-box">
                         <div class="section-heading">
                             <h2>About Creativa</h2>
                             <p>Creativa Studio is a creative studio helping businesses and individuals express their
@@ -236,16 +139,16 @@
                                 purposeful visual solution with its own character.</p>
                         </div>
                     </div>
-                    <div class="col-md-6 col-md-push-1 animate-box">
+                    <div class="col-md-6 animate-box">
                         <aside id="fh5co-slider-wrwap">
                             <div class="flexslider">
                                 <ul class="slides">
-                                    <li style="background-image: url(images/gallery_7.jpeg);">
+                                    <li style="background-image: url('{{ asset('assets-admin/images/gallery_7.jpeg') }}');">
                                         <div class="overlay-gradient"></div>
                                         <div class="container-fluid">
                                             <div class="row">
                                                 <div
-                                                    class="col-md-12 col-md-offset-0 col-md-pull-10 slider-text slider-text-bg">
+                                                    class="col-md-12 slider-text slider-text-bg">
                                                     <div class="slider-text-inner">
                                                         <div class="desc">
                                                             <h2>Branding <em>&amp;</em> Visual Identity</h2>
@@ -262,12 +165,12 @@
                                             </div>
                                         </div>
                                     </li>
-                                    <li style="background-image: url(images/gallery_6.jpeg);">
+                                    <li style="background-image: url('{{ asset('assets-admin/images/gallery_6.jpeg') }}');">
                                         <div class="overlay-gradient"></div>
                                         <div class="container-fluid">
                                             <div class="row">
                                                 <div
-                                                    class="col-md-12 col-md-offset-0 col-md-pull-10 slider-text slider-text-bg">
+                                                    class="col-md-12 slider-text slider-text-bg">
                                                     <div class="slider-text-inner">
                                                         <div class="desc">
                                                             <h2><em>UI/UX</em> Design</h2>
@@ -284,12 +187,12 @@
                                             </div>
                                         </div>
                                     </li>
-                                    <li style="background-image: url(images/gallery_5.jpeg);">
+                                    <li style="background-image: url('{{ asset('assets-admin/images/gallery_5.jpeg') }}');">
                                         <div class="overlay-gradient"></div>
                                         <div class="container-fluid">
                                             <div class="row">
                                                 <div
-                                                    class="col-md-12 col-md-offset-0 col-md-pull-10 slider-text slider-text-bg">
+                                                    class="col-md-12 slider-text slider-text-bg">
                                                     <div class="slider-text-inner">
                                                         <div class="desc">
                                                             <h2><em>Digital</em> Illustration</h2>
@@ -326,7 +229,7 @@
                     <div class="col-md-4">
                         <div class="fh5co-blog animate-box">
                             <a href="#" class="blog-bg"
-                                style="background-image: url(images/gallery_1.jpeg);"></a>
+                                style="background-image: url('{{ asset('assets-admin/images/gallery_1.jpeg') }}');"></a>
                             <div class="blog-text">
                                 <span class="posted_on">Branding</span>
                                 <h3><a href="#">Building a Consistent Brand Identity</a></h3>
@@ -343,7 +246,7 @@
                     <div class="col-md-4">
                         <div class="fh5co-blog animate-box">
                             <a href="#" class="blog-bg"
-                                style="background-image: url(images/gallery_2.jpeg);"></a>
+                                style="background-image: url('{{ asset('assets-admin/images/gallery_2.jpeg') }}');"></a>
                             <div class="blog-text">
                                 <span class="posted_on">UI/UX Design</span>
                                 <h3><a href="#">Designing Digital Experiences</a></h3>
@@ -360,7 +263,7 @@
                     <div class="col-md-4">
                         <div class="fh5co-blog animate-box">
                             <a href="#" class="blog-bg"
-                                style="background-image: url(images/gallery_3.jpeg);"></a>
+                                style="background-image: url('{{ asset('assets-admin/images/gallery_3.jpeg') }}');"></a>
                             <div class="blog-text">
                                 <span class="posted_on">Illustration</span>
                                 <h3><a href="#">Stories Through Illustration</a></h3>
@@ -402,7 +305,7 @@
                         <p>A creative studio for graphic design, branding, UI/UX, and illustration, bringing your ideas
                             to life with purpose.</p>
                     </div>
-                    <div class="col-md-2 col-md-push-1 fh5co-widget">
+                    <div class="col-md-2 fh5co-widget">
                         <h4>Links</h4>
                         <ul class="fh5co-footer-links">
                             <li><a href="#">Home</a></li>
@@ -412,7 +315,7 @@
                         </ul>
                     </div>
 
-                    <div class="col-md-2 col-md-push-1 fh5co-widget">
+                    <div class="col-md-2 fh5co-widget">
                         <h4>Categories</h4>
                         <ul class="fh5co-footer-links">
                             <li><a href="#">Branding</a></li>
@@ -423,7 +326,7 @@
                         </ul>
                     </div>
 
-                    <div class="col-md-4 col-md-push-1 fh5co-widget">
+                    <div class="col-md-4 fh5co-widget">
                         <h4>Contact Information</h4>
                         <ul class="fh5co-footer-links">
                             <li>Creativa Studio</li>
@@ -453,28 +356,4 @@
 
             </div>
         </footer>
-    </div>
-
-    <div class="gototop js-top">
-        <a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
-    </div>
-
-    {{-- js  --}}
-    <!-- jQuery -->
-    <script src="{{ asset('assets-admin/js/jquery.min.js') }}"></script>
-    <!-- jQuery Easing -->
-    <script src="{{ asset('assets-admin/js/jquery.easing.1.3.js') }}"></script>
-    <!-- Bootstrap -->
-    <script src="{{ asset('assets-admin/js/bootstrap.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.waypoints.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.stellar.min.js') }}"></script>
-    <!-- Flexslider -->
-    <script src="{{ asset('assets-admin/js/jquery.flexslider-min.js') }}"></script>
-    <!-- Main -->
-    <script src="{{ asset('assets-admin/js/main.js') }}"></script>
-
-</body>
-
-</html>
+@endsection

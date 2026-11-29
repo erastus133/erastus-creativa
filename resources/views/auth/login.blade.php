@@ -8,10 +8,16 @@
             <div class="login-form">
                 <div class="section-heading text-center">
                     <h2>Login</h2>
-                    <p>Silakan masuk untuk membuka dashboard admin</p>
+                    <p>Silakan masuk untuk mengakses akun kamu</p>
                 </div>
 
-                {{-- Alert kalau username / password salah --}}
+                @if (session('status'))
+                    <div class="alert alert-success" role="alert">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                {{-- Alert kalau email / password salah --}}
                 @if (session('error'))
                     <div class="alert alert-danger" role="alert">
                         {{ session('error') }}
@@ -31,9 +37,9 @@
                 <form action="{{ route('login.process') }}" method="POST">
                     @csrf
                     <div class="form-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" class="form-control"
-                            value="{{ old('username') }}" placeholder="Masukkan username"
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-control"
+                            value="{{ old('email') }}" placeholder="Masukkan email"
                             autocomplete="username" required>
                     </div>
 
@@ -47,6 +53,7 @@
                 </form>
 
                 <div class="text-center">
+                    <a href="{{ route('password.request') }}" class="back-link">Lupa password?</a><br>
                     <a href="{{ route('register') }}" class="back-link">Belum punya akun? Register</a><br>
                     <a href="{{ route('guest.home') }}" class="back-link">&larr; Kembali ke Beranda</a>
                 </div>

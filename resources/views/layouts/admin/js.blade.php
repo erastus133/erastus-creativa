@@ -1,11 +1,3 @@
- {{-- js  --}}
- <!-- Modernizr JS -->
- <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
- <!-- FOR IE9 below -->
- <!--[if lt IE 9]>
- <script src="{{ asset('assets-admin/js/respond.min.js') }}"></script>
- <![endif]-->
-
  <!-- jQuery -->
  <script src="{{ asset('assets-admin/js/jquery.min.js') }}"></script>
  <!-- jQuery Easing -->

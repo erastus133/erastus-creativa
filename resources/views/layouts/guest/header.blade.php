@@ -10,6 +10,9 @@
                         <div class="display-tc js-fullheight animate-box" data-animate-effect="fadeIn">
                             <h1>@yield('hero_title')</h1>
                             <h2>@yield('hero_subtitle')</h2>
+                            @hasSection('hero_cta')
+                                <p>@yield('hero_cta')</p>
+                            @endif
                         </div>
                     </div>
                 </div>

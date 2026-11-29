@@ -1,6 +1,3 @@
-    <link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,600i,700" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
-
     <!-- Animate.css -->
     <link rel="stylesheet" href="{{ asset('assets-admin/css/animate.css') }}">
     <!-- Icomoon Icon Fonts-->
@@ -10,6 +7,6 @@
     <!-- Flexslider  -->
     <link rel="stylesheet" href="{{ asset('assets-admin/css/flexslider.css') }}">
 
-    <!-- Theme style  -->
+    <!-- Theme styles -->
     <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
-
+    <link rel="stylesheet" href="{{ asset('assets-admin/css/guest-theme.css') }}">

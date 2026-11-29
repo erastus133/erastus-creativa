@@ -17,7 +17,7 @@
 	@endif
 
 	<div class="col-md-8 col-md-offset-2">
-		<form action="{{ route('admin.booking.update', $booking) }}" method="POST" id="form-wrap">
+		<form action="{{ route('admin.booking.update', $booking->id) }}" method="POST" id="form-wrap">
 			@csrf
 			@method('PUT')
 
@@ -35,13 +35,21 @@
 			</div>
 			<div class="row form-group">
 				<div class="col-md-12">
-					<label for="paket_desain">Design Package</label>
-					<select name="paket_desain" id="paket_desain" class="form-control custom_select" required>
-						<option value="">Select a package</option>
-						@foreach (['Branding', 'Graphic Design', 'UI/UX', 'Illustration', 'Packaging'] as $package)
-							<option value="{{ $package }}" @selected(old('paket_desain', $booking->paket_desain) === $package)>{{ $package }}</option>
+					<label for="layanan_id">Creative Service</label>
+					@if ($booking->layanan_id === null)
+						<p>This older booking is not linked to a service yet. Current package: {{ $booking->paket_desain }}.</p>
+					@endif
+					<select name="layanan_id" id="layanan_id" class="form-control custom_select" required>
+						<option value="">Select a service</option>
+						@foreach ($layanans as $layanan)
+							<option value="{{ $layanan->id }}" @selected((string) old('layanan_id', $booking->layanan_id) === (string) $layanan->id)>
+								{{ $layanan->nama_layanan }}
+							</option>
 						@endforeach
 					</select>
+					@if ($layanans->isEmpty())
+						<p class="text-danger">No active services are available. Activate a service before updating this booking.</p>
+					@endif
 				</div>
 			</div>
 			<div class="row form-group">

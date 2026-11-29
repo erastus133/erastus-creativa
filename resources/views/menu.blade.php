@@ -1,205 +1,102 @@
-<!DOCTYPE HTML>
-<html>
+@extends('layouts.guest.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Services &mdash; Creativa Studio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Creative services from Creativa Studio" />
-    <meta name="keywords"
-        content="free website templates, free html5, free template, free bootstrap, free website template, html5, css3, mobile first, responsive" />
-    <meta name="author" content="Creativa Studio" />
+@section('title', 'Services')
+@section('meta_description', 'Branding, graphic design, UI/UX, illustration, packaging and promotional design services from Creativa Studio.')
+@section('hero_title', 'Explore Our Creative Services')
+@section('hero_subtitle', 'Creative Design & Illustration')
+@section('body_class', 'services-page')
 
-    <!--
- //////////////////////////////////////////////////////
-
- FREE HTML5 TEMPLATE
- DESIGNED & DEVELOPED by FreeHTML5.co
-
- Website: 		http://freehtml5.co/
- Email: 			info@freehtml5.co
- Twitter: 		http://twitter.com/fh5co
- Facebook: 		https://www.facebook.com/fh5co
-
- //////////////////////////////////////////////////////
- -->
-
-    <!-- Facebook and Twitter integration -->
-    <meta property="og:title" content="" />
-    <meta property="og:image" content="" />
-    <meta property="og:url" content="" />
-    <meta property="og:site_name" content="" />
-    <meta property="og:description" content="" />
-    <meta name="twitter:title" content="" />
-    <meta name="twitter:image" content="" />
-    <meta name="twitter:url" content="" />
-    <meta name="twitter:card" content="" />
-
-    <link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,600i,700"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
-
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/animate.css') }}">
-    <!-- Icomoon Icon Fonts-->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/icomoon.css') }}">
-    <!-- Bootstrap  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/bootstrap.css') }}">
-    <!-- Flexslider  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/flexslider.css') }}">
-
-    <!-- Theme style  -->
-    <link rel="stylesheet" href="{{ asset('assets-admin/css/style.css') }}">
-
-    <!-- Modernizr JS -->
-    <script src="{{ asset('assets-admin/js/modernizr-2.6.2.min.js') }}"></script>
-    <!-- FOR IE9 below -->
-    <!--[if lt IE 9]>
- <script src="{{ asset('assets-admin/js/respond.min.js') }}"></script>
- <![endif]-->
-
-</head>
-
-<body>
-
-    <div class="fh5co-loader"></div>
-
-    <div id="page">
-        <nav class="fh5co-nav" role="navigation">
-            <!-- <div class="top-menu"> -->
-            <div class="container">
-                <div class="row">
-                    <div class="col-xs-12 text-center logo-wrap">
-                        <div id="fh5co-logo"><a href="{{ route('guest.home') }}">Creativa Studio<span>.</span></a></div>
-                    </div>
-                    <div class="col-xs-12 text-center menu-1 menu-wrap">
-                        <ul>
-                            <li><a href="{{ route('guest.home') }}">Home</a></li>
-                            <li class="active"><a href="{{ route('menu') }}">Menu</a></li>
-                            <li class="has-dropdown">
-                                <a href="#">Portofolio</a>
-                                <ul class="dropdown">
-                                    <li><a href="#">Branding</a></li>
-                                    <li><a href="#">Illustration</a></li>
-                                    <li><a href="#">UI/UX Design</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="#">Booking</a></li>
-                            <li><a href="{{ route('guest.about') }}">About</a></li>
-                            <li><a href="#">Layanan</a></li>
-                            <li><a href="{{ route('login') }}">Login</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-            <!-- </div> -->
-        </nav>
-
-        <header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
-            style="background-image: url('{{ asset('assets-admin/images/hero_1.jpg') }}');"
-            data-stellar-background-ratio="0.5">
-            <div class="overlay"></div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <div class="display-t js-fullheight">
-                            <div class="display-tc js-fullheight animate-box" data-animate-effect="fadeIn">
-                                <h1>Explore Our Creative Services</h1>
-                                <h2>Creative Design &amp; Illustration</h2>
-                            </div>
+@section('content')
+    <section id="fh5co-featured-menu" class="fh5co-section services-page-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 fh5co-heading animate-box">
+                    <h2>Our Creative Services</h2>
+                    <div class="row">
+                        <div class="col-md-7">
+                            <p>We bring visual ideas to life through branding, graphic design, UI/UX, and
+                                illustration. Each service is tailored to your project's goals and character.</p>
                         </div>
                     </div>
                 </div>
-            </div>
-        </header>
 
-        <div id="fh5co-featured-menu" class="fh5co-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12 fh5co-heading animate-box">
-                        <h2>Our Creative Services</h2>
+                @forelse ($layanans as $layanan)
+                    <section class="col-md-12 service-showcase">
+                        <div class="service-showcase__intro">
+                            <div class="service-showcase__title">
+                                <span class="service-showcase__category">{{ $layanan->kategori }}</span>
+                                <h3>{{ $layanan->nama_layanan }}</h3>
+                                @if ($layanan->harga_mulai !== null)
+                                    <p class="service-showcase__price">
+                                        Starting at
+                                        <strong>Rp {{ number_format((float) $layanan->harga_mulai, 0, ',', '.') }}</strong>
+                                    </p>
+                                @endif
+                            </div>
+                            @if (mb_strlen($layanan->deskripsi) > 180)
+                                <details class="service-description">
+                                    <summary>
+                                        <span class="service-description__text">{{ $layanan->deskripsi }}</span>
+                                        <span class="service-description__toggle">
+                                            <span class="service-description__more">Read more</span>
+                                            <span class="service-description__less">Read less</span>
+                                        </span>
+                                    </summary>
+                                </details>
+                            @else
+                                <p class="service-description__full">{{ $layanan->deskripsi }}</p>
+                            @endif
+                        </div>
+
+                    </section>
+                @empty
+                    <div class="col-md-12">
+                        <p class="services-empty">There are no services available right now. Please check back soon.</p>
+                    </div>
+                @endforelse
+
+                @if ($portfolioColumns->flatten(1)->isNotEmpty())
+                    <div class="col-md-12 service-portfolio">
+                        <h3 class="service-portfolio__heading">Selected Work</h3>
                         <div class="row">
-                            <div class="col-md-6">
-                                <p>We bring visual ideas to life through branding, graphic design, UI/UX, and
-                                    illustration. Each service is tailored to your project's goals and character.</p>
-                            </div>
+                            @foreach ($portfolioColumns as $columnIndex => $portfolioColumn)
+                                <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
+                                    @foreach ($portfolioColumn as $work)
+                                        <article class="fh5co-item service-work @if ($loop->first && in_array($columnIndex, [1, 3], true)) margin_top @endif animate-box">
+                                            <img src="{{ $work['portofolio']->gambar_url }}"
+                                                class="img-responsive" alt="{{ $work['portofolio']->judul }}"
+                                                loading="lazy">
+                                            <h3>{{ $work['portofolio']->judul }}</h3>
+                                            <span class="fh5co-price">{{ $work['portofolio']->kategori }}</span>
+                                            <p class="service-work__service">
+                                                Service: {{ $work['layanan']->nama_layanan }}
+                                            </p>
+                                            @if ($work['portofolio']->klien || $work['portofolio']->tahun)
+                                                <p class="service-work__meta">
+                                                    @if ($work['portofolio']->klien)
+                                                        {{ $work['portofolio']->klien }}
+                                                    @endif
+                                                    @if ($work['portofolio']->klien && $work['portofolio']->tahun)
+                                                        &middot;
+                                                    @endif
+                                                    {{ $work['portofolio']->tahun }}
+                                                </p>
+                                            @endif
+                                        </article>
+                                    @endforeach
+                                </div>
+                                @if ($columnIndex === 1)
+                                    <div class="clearfix visible-sm-block visible-xs-block"></div>
+                                @endif
+                            @endforeach
                         </div>
                     </div>
-
-                    <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
-                        <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/branding.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>Branding &amp; Identity</h3>
-                            <span class="fh5co-price">Branding</span>
-                            <p>A cohesive logo and visual identity system that makes your brand recognizable and
-                                memorable.</p>
-                        </div>
-                        <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/social.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>Social Media Design</h3>
-                            <span class="fh5co-price">Digital</span>
-                            <p>Engaging visual content that reflects your brand character across digital channels.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
-                        <div class="fh5co-item margin_top animate-box">
-                            <img src="{{ asset('assets-admin/images/Instagram.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>Digital Illustration</h3>
-                            <span class="fh5co-price">Illustration</span>
-                            <p>Original illustrations that strengthen the story, character, and visual message of your
-                                project.</p>
-                        </div>
-                        <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/ui.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>UI/UX Design</h3>
-                            <span class="fh5co-price">UI/UX</span>
-                            <p>Digital interfaces and user flows designed to be clear, accessible, and easy to use.</p>
-                        </div>
-                    </div>
-                    <div class="clearfix visible-sm-block visible-xs-block"></div>
-                    <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
-                        <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/poster.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>Graphic Design</h3>
-                            <span class="fh5co-price">Graphic Design</span>
-                            <p>Visual assets that consistently support your brand's communication and promotion.</p>
-                        </div>
-                        <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/pack.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>Packaging Design</h3>
-                            <span class="fh5co-price">Packaging</span>
-                            <p>Attractive, informative packaging that brings out your product's value and character.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap">
-                        <div class="fh5co-item margin_top animate-box">
-                            <img src="{{ asset('assets-admin/images/illus.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>Editorial Illustration</h3>
-                            <span class="fh5co-price">Illustration</span>
-                            <p>Illustrations for articles, publications, and a wide range of creative communication
-                                materials.</p>
-                        </div>
-                        <div class="fh5co-item animate-box">
-                            <img src="{{ asset('assets-admin/images/promo.jpg') }}" class="img-responsive"
-                                alt="Creativa Studio portfolio example">
-                            <h3>Promotional Design</h3>
-                            <span class="fh5co-price">Promotion</span>
-                            <p>Clear, engaging promotional materials that help communicate your brand's message.</p>
-                        </div>
-                    </div>
-                </div>
+                @endif
             </div>
         </div>
-        <div id="fh5co-featured-testimony" class="fh5co-section">
+    </section>
+
+    <div id="fh5co-featured-testimony" class="fh5co-section services-testimony">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12 fh5co-heading animate-box">
@@ -213,7 +110,7 @@
                     </div>
 
                     <div class="col-md-5 animate-box img-to-responsive">
-                        <img src="{{ asset('assets-admin/images/person_1.jpg') }}" alt="">
+                        <img src="{{ asset('assets-admin/images/frank.jpg') }}" alt="">
                     </div>
                     <div class="col-md-7 animate-box">
                         <blockquote>
@@ -237,93 +134,11 @@
                         <h2>Have an Idea for Your Project?</h2>
                         <p>Tell us about your design or illustration needs. We are ready to help shape your idea into
                             the right visual solution.</p>
-                        <p><a href="{{ route('guest.home') }}" class="btn btn-primary btn-outline">Back to Home</a>
+                        <p><a href="{{ route('register') }}" class="btn btn-primary btn-outline">Start a Project</a>
                         </p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <footer id="fh5co-footer" role="contentinfo" class="fh5co-section">
-            <div class="container">
-                <div class="row row-pb-md">
-                    <div class="col-md-4 fh5co-widget">
-                        <h4>Creativa Studio</h4>
-                        <p>A creative studio for graphic design, branding, UI/UX, and illustration, bringing your ideas
-                            to life with purpose.</p>
-                    </div>
-                    <div class="col-md-2 col-md-push-1 fh5co-widget">
-                        <h4>Links</h4>
-                        <ul class="fh5co-footer-links">
-                            <li><a href="{{ route('guest.home') }}">Home</a></li>
-                            <li><a href="#">Portfolio</a></li>
-                            <li><a href="#">Services</a></li>
-                            <li><a href="{{ route('guest.about') }}">About Us</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="col-md-2 col-md-push-1 fh5co-widget">
-                        <h4>Categories</h4>
-                        <ul class="fh5co-footer-links">
-                            <li><a href="#">Branding</a></li>
-                            <li><a href="#">UI/UX Design</a></li>
-                            <li><a href="#">Illustration</a></li>
-                            <li><a href="#">Graphic Design</a></li>
-                            <li><a href="#">Digital Assets</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="col-md-4 col-md-push-1 fh5co-widget">
-                        <h4>Contact Information</h4>
-                        <ul class="fh5co-footer-links">
-                            <li>Creativa Studio</li>
-                            <li>Creative Portfolio &amp; Services</li>
-                            <li>Graphic Design, Branding, UI/UX &amp; Illustration</li>
-                        </ul>
-                    </div>
-
-                </div>
-
-                <div class="row copyright">
-                    <div class="col-md-12 text-center">
-                        <p>
-                            <small class="block">&copy; {{ date('Y') }} Creativa Studio. All Rights
-                                Reserved.</small>
-                        </p>
-                        <p>
-                        <ul class="fh5co-social-icons">
-                            <li><a href="#"><i class="icon-twitter2"></i></a></li>
-                            <li><a href="#"><i class="icon-facebook2"></i></a></li>
-                            <li><a href="#"><i class="icon-linkedin2"></i></a></li>
-                            <li><a href="#"><i class="icon-dribbble2"></i></a></li>
-                        </ul>
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </footer>
-    </div>
-
-    <div class="gototop js-top">
-        <a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
-    </div>
-
-    <!-- jQuery -->
-    <script src="{{ asset('assets-admin/js/jquery.min.js') }}"></script>
-    <!-- jQuery Easing -->
-    <script src="{{ asset('assets-admin/js/jquery.easing.1.3.js') }}"></script>
-    <!-- Bootstrap -->
-    <script src="{{ asset('assets-admin/js/bootstrap.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.waypoints.min.js') }}"></script>
-    <!-- Waypoints -->
-    <script src="{{ asset('assets-admin/js/jquery.stellar.min.js') }}"></script>
-    <!-- Flexslider -->
-    <script src="{{ asset('assets-admin/js/jquery.flexslider-min.js') }}"></script>
-    <!-- Main -->
-    <script src="{{ asset('assets-admin/js/main.js') }}"></script>
-
-</body>
-
-</html>
+@endsection

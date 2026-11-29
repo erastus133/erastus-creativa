@@ -15,17 +15,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
+        $admin = User::firstOrCreate(
             ['email' => 'admin@creativa.com'],
             [
                 'name' => 'Admin Creativa',
                 'password' => bcrypt('admin123'),
+                'role' => User::ROLE_ADMIN,
             ]
         );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (! $admin->isAdmin()) {
+            $admin->update(['role' => User::ROLE_ADMIN]);
+        }
     }
 }
