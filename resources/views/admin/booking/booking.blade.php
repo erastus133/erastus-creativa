@@ -44,8 +44,8 @@
                         @endif
 
                         @section('booking_content')
-                            <p><a href="{{ route('admin.booking.create') }}" class="btn btn-primary btn-outline">Add Client Booking</a></p>
-                            <form action="{{ route('admin.booking') }}" method="GET" class="form-inline" style="margin-bottom: 20px;">
+                            <p class="booking-actions"><a href="{{ route('admin.booking.create') }}" class="btn btn-primary btn-outline">Add Client Booking</a></p>
+                            <form action="{{ route('admin.booking') }}" method="GET" class="booking-search">
                                 <div class="form-group">
                                     <label for="booking-search" class="sr-only">Search bookings</label>
                                     <input type="search" name="search" id="booking-search" class="form-control"

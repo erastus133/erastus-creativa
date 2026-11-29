@@ -15,44 +15,42 @@
                         <li class="{{ request()->routeIs('login') ? 'active' : '' }}"><a href="{{ route('login') }}">Login</a></li>
                         <li class="{{ request()->routeIs('register') ? 'active' : '' }}"><a href="{{ route('register') }}">Register</a></li>
                     @endguest
+
+                    @auth
+                        <li class="nav-account">
+                            <button type="button" class="nav-account__toggle" aria-expanded="false" aria-haspopup="true"
+                                aria-controls="nav-account-menu">
+                                <span class="nav-account__name">{{ \Illuminate\Support\Str::words(auth()->user()->name, 2, '') }}</span>
+                                <span class="nav-account__role">{{ auth()->user()->role }}</span>
+                                <span class="nav-account__chevron" aria-hidden="true">&#9662;</span>
+                            </button>
+
+                            <div class="nav-account__menu" id="nav-account-menu" hidden>
+                                <div class="nav-account__meta">
+                                    <strong>{{ auth()->user()->name }}</strong>
+                                    <small>{{ auth()->user()->email }}</small>
+                                </div>
+
+                                @if (auth()->user()->isAdmin())
+                                    <a href="{{ route('dashboard') }}" class="nav-account__link">
+                                        <span>Dashboard</span>
+                                        <span aria-hidden="true">&#8594;</span>
+                                    </a>
+                                @endif
+
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="nav-account__logout">
+                                        <span>Logout</span>
+                                        <span aria-hidden="true">&#8594;</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>
-
-        @auth
-            <div class="nav-account">
-                <button type="button" class="nav-account__toggle" aria-expanded="false" aria-haspopup="true"
-                    aria-controls="nav-account-menu">
-                    <span class="nav-account__name">{{ auth()->user()->name }}</span>
-                    <span class="nav-account__role">{{ auth()->user()->role }}</span>
-                    <span class="nav-account__chevron" aria-hidden="true">&#9662;</span>
-                </button>
-
-                <div class="nav-account__menu" id="nav-account-menu" hidden>
-                    <div class="nav-account__meta">
-                        <strong>{{ auth()->user()->name }}</strong>
-                        <small>{{ auth()->user()->email }}</small>
-                    </div>
-
-                    <span class="nav-account__role nav-account__role--menu">{{ auth()->user()->role }}</span>
-
-                    @if (auth()->user()->isAdmin())
-                        <a href="{{ route('dashboard') }}" class="nav-account__link">
-                            <span>Dashboard</span>
-                            <span aria-hidden="true">&#8594;</span>
-                        </a>
-                    @endif
-
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="nav-account__logout">
-                            <span>Logout</span>
-                            <span aria-hidden="true">&#8594;</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        @endauth
     </div>
 
     @auth

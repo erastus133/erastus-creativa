@@ -241,60 +241,61 @@ body .fh5co-nav ul li > form > button {
     }
 }
 
-/* ===== Akun: metadata tipografis (tanpa widget) ===== */
-.fh5co-nav .container {
-    position: relative;
-}
-
+/* ===== Akun di baris menu (tema guest) ===== */
 .fh5co-nav .nav-account {
-    position: absolute;
-    top: 24px;
-    right: 15px;
-    z-index: 1002;
-}
-
-.fh5co-nav.scrolled .nav-account {
-    top: 8px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 12px;
+    padding-left: 18px;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    vertical-align: middle;
 }
 
 .fh5co-nav .nav-account__toggle {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 5px 0;
+    gap: 8px;
+    padding: 4px 0;
     border: 0;
-    border-bottom: 1px solid transparent;
     border-radius: 0;
     background: transparent;
-    color: #1f1f1f;
+    color: rgba(255, 255, 255, 0.7);
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: border-color 0.2s ease;
+}
+
+.fh5co-nav .nav-account__toggle:focus,
+.fh5co-nav .nav-account__toggle:focus-visible {
+    outline: none;
 }
 
 .fh5co-nav .nav-account__toggle:hover,
 .fh5co-nav .nav-account__toggle:focus-visible {
-    border-bottom-color: currentColor;
-    outline: none;
+    color: #ffffff;
+}
+
+.fh5co-nav .nav-account__toggle:hover .nav-account__name,
+.fh5co-nav .nav-account__toggle:focus-visible .nav-account__name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .fh5co-nav .nav-account__name {
-    max-width: 220px;
+    max-width: 200px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .fh5co-nav .nav-account__role {
-    padding-left: 10px;
-    border-left: 1px solid rgba(31, 31, 31, 0.3);
+    padding-left: 8px;
     font-size: 10px;
     letter-spacing: 0.1em;
-    opacity: 0.6;
 }
 
 .fh5co-nav .nav-account__chevron {
@@ -307,21 +308,23 @@ body .fh5co-nav ul li > form > button {
     transform: rotate(180deg);
 }
 
-.fh5co-nav.scrolled .nav-account__toggle {
-    color: #ffffff;
+.fh5co-nav.scrolled .nav-account {
+    border-left-color: rgba(0, 0, 0, 0.2);
 }
 
-.fh5co-nav.scrolled .nav-account__role {
-    border-left-color: rgba(255, 255, 255, 0.3);
+.fh5co-nav.scrolled .nav-account__toggle {
+    color: rgba(0, 0, 0, 0.7);
 }
 
 .fh5co-nav .nav-account__menu {
     position: absolute;
-    top: calc(100% + 14px);
+    top: calc(100% + 16px);
     right: 0;
-    min-width: 240px;
+    z-index: 1002;
+    min-width: 280px;
     padding: 16px;
     border: 1px solid #1f1f1f;
+    border-top: 2px solid #ea272d;
     border-radius: 0;
     background: #ffffff;
     color: #1f1f1f;
@@ -357,17 +360,6 @@ body .fh5co-nav ul li > form > button {
     white-space: nowrap;
     color: #7b756c;
     font-size: 11px;
-}
-
-.fh5co-nav .nav-account__role--menu {
-    display: block;
-    padding: 0;
-    margin-bottom: 14px;
-    border-left: 0;
-    color: #7b756c;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    opacity: 1;
 }
 
 .fh5co-nav .nav-account__link,
@@ -408,17 +400,22 @@ body .fh5co-nav ul li > form > button {
 }
 
 @media screen and (max-width: 768px) {
-    .fh5co-nav .nav-account,
-    .fh5co-nav.scrolled .nav-account {
-        position: relative;
-        top: auto;
-        right: auto;
-        display: flex;
-        justify-content: center;
-        width: max-content;
-        max-width: 100%;
-        margin: 12px auto 0;
+    .fh5co-nav .menu-1 {
+        display: block;
     }
+
+    .fh5co-nav .menu-1 > ul > li:not(.nav-account) {
+        display: none;
+    }
+
+    .fh5co-nav .nav-account {
+        display: inline-flex;
+        justify-content: center;
+        margin: 10px 0 0;
+        padding-left: 0;
+        border-left: 0;
+    }
+
 
     .fh5co-nav .nav-account__menu {
         top: calc(100% + 10px);

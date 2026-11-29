@@ -379,46 +379,48 @@ body.admin-theme .login-form .back-link:focus {
   }
 }
 
-/* ===== Akun admin: metadata tipografis (tanpa widget) ===== */
-body.admin-theme .fh5co-nav .container {
-  position: relative;
-}
-
+/* ===== Akun admin di baris menu ===== */
 body.admin-theme .fh5co-nav .nav-account {
-  position: absolute;
-  top: 24px;
-  right: 15px;
-  z-index: 1002;
-}
-
-body.admin-theme .fh5co-nav.scrolled .nav-account {
-  top: 8px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 14px;
+  padding-left: 18px;
+  border-left: 1px solid var(--admin-line);
+  vertical-align: middle;
 }
 
 body.admin-theme .fh5co-nav .nav-account__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px 0;
+  gap: 8px;
+  padding: 4px 0;
   border: 0;
-  border-bottom: 1px solid transparent;
   border-radius: 0;
   background: transparent;
   color: #d8dbde;
   font-family: "Inter Admin", Inter, Arial, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 body.admin-theme .fh5co-nav .nav-account__toggle:hover,
 body.admin-theme .fh5co-nav .nav-account__toggle:focus-visible {
-  border-bottom-color: currentColor;
   color: #ffffff;
   outline: none;
+}
+
+body.admin-theme .fh5co-nav .nav-account__toggle:focus {
+  outline: none;
+}
+
+body.admin-theme .fh5co-nav .nav-account__toggle:hover .nav-account__name,
+body.admin-theme .fh5co-nav .nav-account__toggle:focus-visible .nav-account__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 body.admin-theme .fh5co-nav .nav-account__name {
@@ -426,13 +428,10 @@ body.admin-theme .fh5co-nav .nav-account__name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #f2f3f4;
 }
 
 body.admin-theme .fh5co-nav .nav-account__role {
-  padding-left: 10px;
-  border-left: 1px solid var(--admin-line);
-  color: #a5aaae;
+  padding-left: 8px;
   font-size: 10px;
   letter-spacing: 0.1em;
 }
@@ -449,11 +448,13 @@ body.admin-theme .fh5co-nav .nav-account__toggle[aria-expanded="true"] .nav-acco
 
 body.admin-theme .fh5co-nav .nav-account__menu {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 16px);
   right: 0;
-  min-width: 240px;
+  z-index: 1002;
+  min-width: 280px;
   padding: 16px;
   border: 1px solid var(--admin-line);
+  border-top: 2px solid #dfe2e4;
   border-radius: 0;
   background: #202326;
   color: var(--admin-text);
@@ -491,16 +492,6 @@ body.admin-theme .fh5co-nav .nav-account__meta small {
   font-size: 11px;
 }
 
-body.admin-theme .fh5co-nav .nav-account__role--menu {
-  display: block;
-  padding: 0;
-  margin-bottom: 14px;
-  border-left: 0;
-  color: #a5aaae;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-}
-
 body.admin-theme .fh5co-nav .nav-account__logout {
   display: flex;
   align-items: center;
@@ -532,16 +523,20 @@ body.admin-theme .fh5co-nav .nav-account__menu form {
 }
 
 @media screen and (max-width: 768px) {
-  body.admin-theme .fh5co-nav .nav-account,
-  body.admin-theme .fh5co-nav.scrolled .nav-account {
-    position: relative;
-    top: auto;
-    right: auto;
-    display: flex;
+  body.admin-theme .fh5co-nav .menu-1 {
+    display: block;
+  }
+
+  body.admin-theme .fh5co-nav .menu-1 > ul > li:not(.nav-account) {
+    display: none;
+  }
+
+  body.admin-theme .fh5co-nav .nav-account {
+    display: inline-flex;
     justify-content: center;
-    width: max-content;
-    max-width: 100%;
-    margin: 12px auto 0;
+    margin: 10px 0 0;
+    padding-left: 0;
+    border-left: 0;
   }
 
   body.admin-theme .fh5co-nav .nav-account__menu {
@@ -554,6 +549,66 @@ body.admin-theme .fh5co-nav .nav-account__menu form {
 
 @media screen and (max-width: 480px) {
   body.admin-theme .fh5co-nav .nav-account__name {
-    max-width: 110px;
+    max-width: 120px;
   }
+}
+
+/* ===== Booking: baris aksi & pencarian ===== */
+body.admin-theme .booking-actions {
+  margin: 0 0 18px;
+}
+
+body.admin-theme .booking-actions .btn {
+  margin: 0;
+}
+
+body.admin-theme .booking-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+body.admin-theme .booking-search .form-group {
+  flex: 0 1 360px;
+  margin: 0 !important;
+}
+
+body.admin-theme .booking-search .form-control {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font-family: "Inter Admin", Inter, Arial, sans-serif;
+  font-size: 14px;
+}
+
+body.admin-theme .booking-search .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 22px;
+  margin: 0;
+  border-radius: 3px;
+}
+
+body.admin-theme .booking-search .btn-link {
+  height: auto;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: #c3c7ca;
+  text-decoration: underline;
+}
+
+body.admin-theme .booking-search .btn-link:hover,
+body.admin-theme .booking-search .btn-link:focus {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body.admin-theme .table > thead > tr > th {
+  text-align: left;
 }
