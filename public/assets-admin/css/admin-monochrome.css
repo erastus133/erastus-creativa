@@ -399,11 +399,11 @@ body.admin-theme .fh5co-nav .nav-account__toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 10px 5px 5px;
-  border: 1px solid #3a3f44;
+  padding: 5px 9px 5px 5px;
+  border: 1px solid var(--admin-line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #d8dbde;
+  background: var(--admin-surface);
+  color: var(--admin-text);
   font-family: "Inter Admin", Inter, Arial, sans-serif;
   font-size: 12px;
   line-height: 1;
@@ -411,10 +411,18 @@ body.admin-theme .fh5co-nav .nav-account__toggle {
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-body.admin-theme .fh5co-nav .nav-account__toggle:hover,
+body.admin-theme .fh5co-nav .nav-account__toggle:hover {
+  background: var(--admin-raised);
+  border-color: #5a6066;
+}
+
 body.admin-theme .fh5co-nav .nav-account__toggle:focus {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: #4b5157;
+  outline: none;
+}
+
+body.admin-theme .fh5co-nav .nav-account__toggle:focus-visible {
+  outline: none;
+  border-color: #dfe2e4;
 }
 
 body.admin-theme .fh5co-nav .nav-account__avatar {
@@ -424,8 +432,8 @@ body.admin-theme .fh5co-nav .nav-account__avatar {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #f2d06b;
-  color: #14161a;
+  background: #dfe2e4;
+  color: #17191b;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -436,19 +444,26 @@ body.admin-theme .fh5co-nav .nav-account__name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #e9ebed;
   letter-spacing: 0;
   text-transform: none;
 }
 
 body.admin-theme .fh5co-nav .nav-account__chevron {
-  font-size: 9px;
-  opacity: 0.75;
+  font-size: 8px;
+  color: #c3c7ca;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+body.admin-theme .fh5co-nav .nav-account__toggle[aria-expanded="true"] .nav-account__chevron {
+  transform: rotate(180deg);
 }
 
 body.admin-theme .fh5co-nav .role-badge {
   display: inline-block;
-  padding: 2px 9px;
-  border: 1px solid #3a3f44;
+  padding: 2px 8px;
+  border: 1px solid #6b7278;
   border-radius: 999px;
   font-family: "Inter Admin", Inter, Arial, sans-serif;
   font-size: 10px;
@@ -456,21 +471,21 @@ body.admin-theme .fh5co-nav .role-badge {
   letter-spacing: 0.08em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: #f2d06b;
-  background: rgba(242, 208, 107, 0.12);
+  color: #e5e7e9;
+  background: #24272a;
 }
 
 body.admin-theme .fh5co-nav .nav-account__menu {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 8px);
   right: 0;
   min-width: 250px;
   padding: 14px;
   border: 1px solid var(--admin-line);
-  border-radius: 12px;
-  background: #202326;
-  color: #e9ebed;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   text-align: left;
 }
 
@@ -484,7 +499,7 @@ body.admin-theme .fh5co-nav .nav-account__meta {
   gap: 10px;
   padding-bottom: 12px;
   margin-bottom: 12px;
-  border-bottom: 1px solid #303438;
+  border-bottom: 1px solid #2f3337;
 }
 
 body.admin-theme .fh5co-nav .nav-account__meta strong {
@@ -500,7 +515,7 @@ body.admin-theme .fh5co-nav .nav-account__meta small {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #9aa0a6;
+  color: #a5aaae;
   font-size: 11px;
 }
 
@@ -514,8 +529,8 @@ body.admin-theme .fh5co-nav .nav-account__logout {
   padding: 9px 12px;
   border: 0;
   border-radius: 8px;
-  background: #f2d06b;
-  color: #14161a;
+  background: #dfe2e4;
+  color: #17191b;
   font-family: "Inter Admin", Inter, Arial, sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -526,7 +541,15 @@ body.admin-theme .fh5co-nav .nav-account__logout {
 
 body.admin-theme .fh5co-nav .nav-account__logout:hover,
 body.admin-theme .fh5co-nav .nav-account__logout:focus {
-  background: #e3bf55;
+  background: #ffffff;
+}
+
+body.admin-theme .fh5co-nav .nav-account__logout:focus {
+  outline: none;
+}
+
+body.admin-theme .fh5co-nav .nav-account__logout:focus-visible {
+  outline: none;
 }
 
 @media screen and (max-width: 768px) {
