@@ -380,6 +380,13 @@ body.admin-theme .login-form .back-link:focus {
 }
 
 /* ===== Akun admin di baris menu ===== */
+body.admin-theme .fh5co-nav .menu-1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
 body.admin-theme .fh5co-nav .nav-account {
   position: relative;
   display: inline-flex;
@@ -524,10 +531,10 @@ body.admin-theme .fh5co-nav .nav-account__menu form {
 
 @media screen and (max-width: 768px) {
   body.admin-theme .fh5co-nav .menu-1 {
-    display: block;
+    display: flex;
   }
 
-  body.admin-theme .fh5co-nav .menu-1 > ul > li:not(.nav-account) {
+  body.admin-theme .fh5co-nav .menu-1 > ul {
     display: none;
   }
 

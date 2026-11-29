@@ -242,6 +242,13 @@ body .fh5co-nav ul li > form > button {
 }
 
 /* ===== Akun di baris menu (tema guest) ===== */
+.fh5co-nav .menu-1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
 .fh5co-nav .nav-account {
     position: relative;
     display: inline-flex;
@@ -401,10 +408,10 @@ body .fh5co-nav ul li > form > button {
 
 @media screen and (max-width: 768px) {
     .fh5co-nav .menu-1 {
-        display: block;
+        display: flex;
     }
 
-    .fh5co-nav .menu-1 > ul > li:not(.nav-account) {
+    .fh5co-nav .menu-1 > ul {
         display: none;
     }
 

@@ -31,31 +31,31 @@
                     <li @class(['active' => request()->routeIs('admin.layanan.*')])>
                         <a href="{{ route('admin.layanan.index') }}">Layanan</a>
                     </li>
-
-                    <li class="nav-account">
-                        <button type="button" class="nav-account__toggle" aria-expanded="false" aria-haspopup="true"
-                            aria-controls="nav-account-menu">
-                            <span class="nav-account__name">{{ \Illuminate\Support\Str::words(auth()->user()->name, 2, '') }}</span>
-                            <span class="nav-account__role">{{ auth()->user()->role }}</span>
-                            <span class="nav-account__chevron" aria-hidden="true">&#9662;</span>
-                        </button>
-
-                        <div class="nav-account__menu" id="nav-account-menu" hidden>
-                            <div class="nav-account__meta">
-                                <strong>{{ auth()->user()->name }}</strong>
-                                <small>{{ auth()->user()->email }}</small>
-                            </div>
-
-                            <form action="{{ route('logout') }}" method="POST">
-                                @csrf
-                                <button type="submit" class="nav-account__logout">
-                                    <span>Logout</span>
-                                    <span aria-hidden="true">&#8594;</span>
-                                </button>
-                            </form>
-                        </div>
-                    </li>
                 </ul>
+
+                <div class="nav-account">
+                    <button type="button" class="nav-account__toggle" aria-expanded="false" aria-haspopup="true"
+                        aria-controls="nav-account-menu">
+                        <span class="nav-account__name">{{ \Illuminate\Support\Str::words(auth()->user()->name, 2, '') }}</span>
+                        <span class="nav-account__role">{{ auth()->user()->role }}</span>
+                        <span class="nav-account__chevron" aria-hidden="true">&#9662;</span>
+                    </button>
+
+                    <div class="nav-account__menu" id="nav-account-menu" hidden>
+                        <div class="nav-account__meta">
+                            <strong>{{ auth()->user()->name }}</strong>
+                            <small>{{ auth()->user()->email }}</small>
+                        </div>
+
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="nav-account__logout">
+                                <span>Logout</span>
+                                <span aria-hidden="true">&#8594;</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
