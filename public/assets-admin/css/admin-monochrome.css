@@ -401,6 +401,7 @@ body.admin-theme .fh5co-nav .nav-account__toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   padding: 4px 0;
   border: 0;
   border-radius: 0;
@@ -504,6 +505,7 @@ body.admin-theme .fh5co-nav .nav-account__logout {
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  min-height: 44px;
   padding: 10px 0 0;
   border: 0;
   border-top: 1px solid #303438;

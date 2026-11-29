@@ -73,15 +73,33 @@
 
         .login-form .btn-primary {
             width: 100%;
+            min-height: 44px;
             margin: 2px 0 0;
+            border-color: #d91f26;
             border-radius: 4px;
+            background: #d91f26;
+            color: #fff;
             font-family: Arial, Helvetica, sans-serif;
             font-size: 15px;
         }
 
+        .login-form .btn-primary:hover,
+        .login-form .btn-primary:focus,
+        .login-form .btn-primary:active {
+            border-color: #b31a21 !important;
+            background: #b31a21 !important;
+        }
+
+        .login-form .btn-primary:focus-visible {
+            outline: 2px solid #fff !important;
+            outline-offset: 3px;
+        }
+
         .login-form .back-link {
-            display: inline-block;
-            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin-top: 4px;
             color: rgba(255, 255, 255, 0.65);
             font-family: Arial, Helvetica, sans-serif;
             font-size: 14px;
@@ -89,7 +107,12 @@
 
         .login-form .back-link:hover,
         .login-form .back-link:focus {
-            color: #ea272d;
+            color: #ff6b70;
+        }
+
+        .login-form .back-link:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
         }
 
         .login-form .alert {

@@ -19,3 +19,36 @@
     <script src="{{ asset('assets-admin/js/jquery.flexslider-min.js') }}"></script>
     <!-- Main -->
     <script src="{{ asset('assets-admin/js/main.js') }}"></script>
+    <script>
+        (function () {
+            function init() {
+                var toggle = document.querySelector('.js-fh5co-nav-toggle');
+
+                if (!toggle) {
+                    return;
+                }
+
+                toggle.setAttribute('aria-label', 'Buka menu navigasi');
+                toggle.setAttribute('aria-controls', 'fh5co-offcanvas');
+
+                function syncExpanded() {
+                    toggle.setAttribute('aria-expanded', document.body.classList.contains('offcanvas') ? 'true' : 'false');
+                }
+
+                syncExpanded();
+
+                if (window.MutationObserver) {
+                    new MutationObserver(syncExpanded).observe(document.body, {
+                        attributes: true,
+                        attributeFilter: ['class']
+                    });
+                }
+            }
+
+            if (document.readyState === 'complete') {
+                init();
+            } else {
+                window.addEventListener('load', init);
+            }
+        })();
+    </script>
