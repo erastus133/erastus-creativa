@@ -38,26 +38,25 @@
         <div class="nav-account">
             <button type="button" class="nav-account__toggle" aria-expanded="false" aria-haspopup="true"
                 aria-controls="nav-account-menu">
-                <span class="nav-account__avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
                 <span class="nav-account__name">{{ auth()->user()->name }}</span>
-                <span class="role-badge role-badge--{{ strtolower(auth()->user()->role) }}">{{ auth()->user()->role }}</span>
+                <span class="nav-account__role">{{ auth()->user()->role }}</span>
                 <span class="nav-account__chevron" aria-hidden="true">&#9662;</span>
             </button>
 
             <div class="nav-account__menu" id="nav-account-menu" hidden>
                 <div class="nav-account__meta">
-                    <span class="nav-account__avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
-                    <span>
-                        <strong>{{ auth()->user()->name }}</strong>
-                        <small>{{ auth()->user()->email }}</small>
-                    </span>
+                    <strong>{{ auth()->user()->name }}</strong>
+                    <small>{{ auth()->user()->email }}</small>
                 </div>
 
-                <span class="role-badge role-badge--{{ strtolower(auth()->user()->role) }}">{{ auth()->user()->role }}</span>
+                <span class="nav-account__role nav-account__role--menu">{{ auth()->user()->role }}</span>
 
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="nav-account__logout">Logout</button>
+                    <button type="submit" class="nav-account__logout">
+                        <span>Logout</span>
+                        <span aria-hidden="true">&#8594;</span>
+                    </button>
                 </form>
             </div>
         </div>
